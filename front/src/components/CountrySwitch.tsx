@@ -61,12 +61,12 @@ export default function CountrySwitch({ country, page, className = '' }: {
               event.preventDefault()
               pick(code)
             }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 max-[359px]:px-2 py-1.5 text-[12px] font-medium transition-colors ${
               selected ? 'bg-brand-dark2 text-white' : 'text-muted hover:text-white'
             }`}
           >
             <Flag country={code}/>
-            {code.toUpperCase()}
+            <span className="max-[359px]:sr-only">{code.toUpperCase()}</span>
           </a>
         )
       })}

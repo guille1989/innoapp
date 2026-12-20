@@ -40,6 +40,10 @@ function routeHtmlPlugin(siteUrl: string): Plugin {
         { content: co, path: '/co/privacidad', title: `${co.privacy.title} | InnoApp` },
       ]
       // 404 real (Vercel la sirve con estado 404 para rutas sin archivo): sin JS, noindex, enlaces a los dos países
+      const logo = readFileSync(join(__dirname, 'public/images/innoapp-logo-header.svg'), 'utf8')
+        .replace(/<\?xml[^>]*\?>/, '')
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace('<svg ', '<svg role="img" aria-label="InnoApp" style="height:40px;width:auto;margin-bottom:32px" ')
       writeFileSync(
         join(outDir, '404.html'),
         `<!doctype html>
@@ -48,14 +52,15 @@ function routeHtmlPlugin(siteUrl: string): Plugin {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>Página no encontrada | InnoApp</title>
-    <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1420;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#7dd3c0;font-weight:600;margin:0 12px}</style>
+    <title>Esta página no existe | InnoApp</title>
+    <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1f293d;color:#fff;font-family:Poppins,ui-sans-serif,system-ui,sans-serif;text-align:center;padding:24px}h1{font-size:28px;font-weight:600;margin:0 0 8px}p{color:#c5cbd8;margin:0 0 24px}.b{display:inline-block;background:#59b2b0;color:#1f293d;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:999px;margin:6px}.b:hover{background:#8cf4ee}.b:focus-visible{outline:3px solid #8cf4ee;outline-offset:3px}</style>
   </head>
   <body>
     <main>
-      <h1>Página no encontrada</h1>
+      ${logo}
+      <h1>Esta página no existe</h1>
       <p>Elige tu país para ir a InnoApp.</p>
-      <p><a href="/es">España</a><a href="/co">Colombia</a></p>
+      <a class="b" href="/es">España</a><a class="b" href="/co">Colombia</a>
     </main>
   </body>
 </html>

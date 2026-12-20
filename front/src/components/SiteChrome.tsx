@@ -48,9 +48,9 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
         menuOpen ? 'bg-ground border-b border-white/[0.06]' : scrolled ? 'bg-ground/85 backdrop-blur-xl border-b border-white/[0.06]' : ''
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <nav className="max-w-6xl mx-auto px-6 max-[359px]:px-4 h-16 flex items-center justify-between gap-4 max-[359px]:gap-2">
         <Link href={`/${c.country}`} className="flex items-center gap-2.5 shrink-0" aria-label="InnoApp, ir al inicio" onClick={close}>
-          <img src="/images/innoapp-logo-header.svg" alt="InnoApp" className="h-8 w-auto"/>
+          <img src="/images/innoapp-logo-header.svg" alt="InnoApp" className="h-8 max-[359px]:h-7 w-auto"/>
         </Link>
 
         <div className="hidden lg:flex items-center gap-8">
@@ -71,7 +71,7 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
           </a>
         </div>
 
-        <div className="lg:hidden flex items-center gap-3">
+        <div className="lg:hidden flex items-center gap-3 max-[359px]:gap-1.5">
           <CountrySwitch country={c.country} page={page}/>
           <button
             ref={buttonRef}
