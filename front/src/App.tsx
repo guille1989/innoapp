@@ -1,131 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
+import { Footer, Nav, primaryButton } from './components/SiteChrome'
 import InnoAppDemo from './components/InnoAppDemo'
+import { contents } from './content'
+import type { Content } from './content/types'
+import Privacy from './pages/Privacy'
+import { navigate, resolveRoute, usePath } from './lib/router'
+import { useSeo } from './lib/seo'
+import { contactUrl, planUrl } from './lib/whatsapp'
 
-const WHATSAPP_PHONE = '34627981146'
-
-const buildWhatsAppUrl = (message: string) =>
-  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`
-
-const CONTACT_URL = buildWhatsAppUrl(
-  'Hola, quiero más información sobre InnoApp y solicitar una demo.',
+const arrow = (
+  <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
 )
 
-const navLinks = [
-  { label: 'Plataforma', href: '#plataforma' },
-  { label: 'Datos', href: '#datos' },
-  { label: 'Casos de uso', href: '#casos-de-uso' },
-  { label: 'Precios', href: '#precios' },
-]
-
-// ── Nav ────────────────────────────────────────────────────────────────────
-function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40)
-    fn()
-    window.addEventListener('scroll', fn, { passive: true })
-    return () => window.removeEventListener('scroll', fn)
-  }, [])
-
+function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-white/[0.06]' : ''
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#inicio" className="flex items-center gap-2.5" aria-label="Ir al inicio">
-          <img
-            src="/images/innoapp-logo-header.svg"
-            alt="InnoApp"
-            className="h-8 w-auto"
-          />
-        </a>
-
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map(item => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-[14px] font-medium text-[#86868b] hover:text-white transition-colors duration-200"
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="hidden lg:flex items-center gap-3">
-          <a
-            href={CONTACT_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[14px] font-medium text-[#86868b] hover:text-white transition-colors px-3 py-1.5"
-          >
-            Hablar con ventas
-          </a>
-          <a
-            href={CONTACT_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[14px] font-semibold bg-[#0a84ff] hover:bg-[#0070d8] text-white px-4 py-2 rounded-full transition-colors duration-200"
-          >
-            Empieza gratis
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className="lg:hidden text-[#86868b] hover:text-white"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-        >
-          <div className="w-5 h-4 flex flex-col justify-between">
-            <span className={`h-0.5 bg-current rounded transition-all ${menuOpen ? 'rotate-45 translate-y-[7px]' : ''}`}/>
-            <span className={`h-0.5 bg-current rounded transition-all ${menuOpen ? 'opacity-0' : ''}`}/>
-            <span className={`h-0.5 bg-current rounded transition-all ${menuOpen ? '-rotate-45 -translate-y-[9px]' : ''}`}/>
-          </div>
-        </button>
-      </nav>
-
-      {menuOpen && (
-        <div id="mobile-navigation" className="lg:hidden bg-black/95 backdrop-blur-xl border-t border-white/[0.06] px-6 pb-6 pt-4 flex flex-col gap-4">
-          {navLinks.map(item => (
-            <a key={item.label} href={item.href} className="text-white font-medium text-[16px]" onClick={() => setMenuOpen(false)}>{item.label}</a>
-          ))}
-          <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="mt-2 bg-[#0a84ff] text-white font-semibold py-3 rounded-xl text-center" onClick={() => setMenuOpen(false)}>
-            Empieza gratis
-          </a>
-        </div>
-      )}
-    </header>
+    <div className={`font-mono-data text-[12px] text-brand-primary uppercase tracking-[0.15em] mb-4 ${className}`}>{children}</div>
   )
 }
 
 // ── Ticker ─────────────────────────────────────────────────────────────────
-const tickerItems = [
-  '2.4M datos procesados/día',
-  'Decisiones 3× más rápidas',
-  '+180 integraciones nativas',
-  'ROI promedio: 340%',
-  'Uptime 99.99%',
-  'ISO 27001 certificado',
-  '$1.2B en oportunidades identificadas',
-  'Análisis en tiempo real',
-]
-
-function Ticker() {
-  const items = [...tickerItems, ...tickerItems]
+function Ticker({ c }: { c: Content }) {
+  const items = [...c.claims, ...c.claims]
   return (
-    <div className="overflow-hidden border-y border-white/[0.06] py-3.5 bg-[#0d0d0f]">
+    <div className="overflow-hidden border-y border-white/[0.06] py-3.5 bg-ground-2">
       <div className="ticker-track flex gap-12 w-max">
         {items.map((item, i) => (
-          <span key={i} aria-hidden={i >= tickerItems.length || undefined} className="flex items-center gap-3 whitespace-nowrap text-[13px] font-mono-data text-[#86868b]">
-            <span className="w-1 h-1 rounded-full bg-[#0a84ff] inline-block" style={{animation:'pulse-dot 2s ease infinite', animationDelay:`${i*0.2}s`}}/>
+          <span key={i} aria-hidden={i >= c.claims.length || undefined} className="flex items-center gap-3 whitespace-nowrap text-[13px] font-mono-data text-muted">
+            <span className="w-1 h-1 rounded-full bg-brand-primary inline-block" style={{ animation: 'pulse-dot 2s ease infinite', animationDelay: `${i * 0.2}s` }}/>
             {item}
           </span>
         ))}
@@ -135,94 +39,69 @@ function Ticker() {
 }
 
 // ── Hero ───────────────────────────────────────────────────────────────────
-function Hero() {
+function Hero({ c }: { c: Content }) {
   return (
     <section id="inicio" className="relative pt-32 pb-24 px-6 overflow-hidden hero-gradient">
       <div className="noise-overlay absolute inset-0"/>
 
-      {/* Grid lines subtle */}
       <div className="absolute inset-0 opacity-[0.025]"
-        style={{backgroundImage:'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize:'80px 80px'}}
+        style={{ backgroundImage: 'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize: '80px 80px' }}
       />
 
       <div className="relative max-w-4xl mx-auto text-center">
-        <div className="animate-fade-up inline-flex items-center gap-2 border border-[#0a84ff]/30 bg-[#0a84ff]/10 rounded-full px-4 py-1.5 mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#30d158]" style={{animation:'pulse-dot 1.5s ease infinite'}}/>
-          <span className="font-mono-data text-[12px] text-[#0a84ff] font-medium tracking-wide uppercase">
-            Analítica de ventas para negocios con TPV
+        <div className="animate-fade-up inline-flex max-w-full items-center gap-2 border border-brand-primary/30 bg-brand-primary/10 rounded-full px-4 py-1.5 mb-8">
+          <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#30d158]" style={{ animation: 'pulse-dot 1.5s ease infinite' }}/>
+          <span className="font-mono-data text-[11px] sm:text-[12px] text-brand-primary font-medium tracking-wide uppercase">
+            {c.hero.badge}
           </span>
         </div>
 
-        <h1 className="animate-fade-up animate-fade-up-delay-1 font-display font-900 text-[clamp(44px,8vw,96px)] leading-[0.96] tracking-[-0.04em] text-white mb-8">
-          Los datos<br/>
-          <span className="shimmer-text">son tu ventaja</span><br/>
-          competitiva.
+        <h1 className="animate-fade-up animate-fade-up-delay-1 font-700 text-[clamp(36px,7vw,80px)] leading-[1.05] tracking-[-0.03em] text-white mb-8">
+          {c.hero.titleA}<br/>
+          <span className="shimmer-text">{c.hero.titleB}</span><br/>
+          {c.hero.titleC}
         </h1>
 
-        <p className="animate-fade-up animate-fade-up-delay-2 text-[clamp(16px,2vw,20px)] text-[#86868b] leading-relaxed max-w-2xl mx-auto mb-12 font-light">
-          InnoApp captura automáticamente los tickets de tus TPV y los convierte en métricas claras
-          y respuestas con IA. Para hostelería, retail y cadenas de cualquier tamaño.
+        <p className="animate-fade-up animate-fade-up-delay-2 text-[clamp(16px,2vw,19px)] text-muted leading-relaxed max-w-2xl mx-auto mb-12 font-light">
+          {c.hero.sub}
         </p>
 
         <div className="animate-fade-up animate-fade-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={CONTACT_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex items-center gap-2 bg-[#0a84ff] hover:bg-[#0070d8] text-white font-semibold text-[15px] px-8 py-4 rounded-full transition-all duration-300 hover:scale-105"
-          >
-            Empieza gratis
-            <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 16 16">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+          <a href={contactUrl(c)} target="_blank" rel="noreferrer" className={`group flex items-center gap-2 text-[15px] px-8 py-4 rounded-full hover:scale-105 ${primaryButton}`}>
+            {c.hero.cta}
+            {arrow}
           </a>
-          <a
-            href="#demo"
-            className="flex items-center gap-2 text-white/70 hover:text-white font-medium text-[15px] px-6 py-4 rounded-full border border-white/[0.1] hover:border-white/20 transition-all duration-300"
-          >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+          <a href="#demo" className="flex items-center gap-2 text-white/80 hover:text-white font-medium text-[15px] px-6 py-4 rounded-full border border-white/[0.12] hover:border-white/25 transition-all duration-300">
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.2" fillOpacity="0"/>
               <path d="M6.5 5.5l4 2.5-4 2.5V5.5z"/>
             </svg>
-            Prueba la demo interactiva
+            {c.hero.demo}
           </a>
         </div>
 
-        <p className="animate-fade-up animate-fade-up-delay-4 mt-6 text-[13px] text-[#86868b]">
-          Sin tarjeta de crédito · 14 días gratis · Cancela cuando quieras
-        </p>
+        <p className="animate-fade-up animate-fade-up-delay-4 mt-6 text-[13px] text-muted">{c.hero.note}</p>
       </div>
 
-      {/* Demo interactiva */}
       <div className="animate-fade-up animate-fade-up-delay-4 relative max-w-5xl mx-auto mt-20 scroll-mt-24" id="demo">
-        {/* Glow */}
         <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-2/3 h-20 bg-brand-secondary/25 blur-3xl"/>
-        <InnoAppDemo />
+        {/* key: al cambiar de país la demo arranca de cero */}
+        <InnoAppDemo key={c.country} demo={c.demo}/>
       </div>
-      <p className="relative mt-6 text-center text-[13px] text-[#86868b]">
-        Datos ficticios con fines de demostración · Usa los controles para recorrer cada paso.
-      </p>
+      <p className="relative mt-6 text-center text-[13px] text-muted">{c.hero.demoNote}</p>
     </section>
   )
 }
 
-// ── Stats strip ────────────────────────────────────────────────────────────
-function Stats() {
-  const stats = [
-    { value: '3×', label: 'más rápido en tomar decisiones' },
-    { value: '340%', label: 'ROI promedio en 12 meses' },
-    { value: '2.4M', label: 'datos procesados cada día' },
-    { value: '180+', label: 'integraciones nativas' },
-  ]
+// ── Franja de afirmaciones (sin cifras) ────────────────────────────────────
+function Claims({ c }: { c: Content }) {
   return (
-    <section id="datos" className="scroll-mt-16 border-y border-white/[0.06] bg-[#0d0d0f] py-16 px-6">
-      <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-white/[0.06]">
-        {stats.map(s => (
-          <div key={s.label} className="text-center md:px-8">
-            <div className="font-display font-800 text-[clamp(40px,6vw,64px)] leading-none text-white tracking-tight mb-2">
-              {s.value}
-            </div>
-            <div className="text-[14px] text-[#86868b] leading-snug">{s.label}</div>
+    <section id="datos" className="scroll-mt-16 border-y border-white/[0.06] bg-ground-2 py-16 px-6">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-white/[0.06]">
+        {c.claims.map(claim => (
+          <div key={claim} className="text-center md:px-8">
+            <div className="mx-auto mb-4 w-8 h-0.5 rounded bg-brand-secondary"/>
+            <div className="font-600 text-[17px] text-white leading-snug">{claim}</div>
           </div>
         ))}
       </div>
@@ -231,103 +110,55 @@ function Stats() {
 }
 
 // ── Features ───────────────────────────────────────────────────────────────
-const features = [
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <rect x="2" y="2" width="8" height="8" rx="2" fill="#0a84ff" fillOpacity="0.2" stroke="#0a84ff" strokeWidth="1.2"/>
-        <rect x="12" y="2" width="8" height="8" rx="2" fill="#0a84ff" fillOpacity="0.1" stroke="#0a84ff" strokeWidth="1.2"/>
-        <rect x="2" y="12" width="8" height="8" rx="2" fill="#0a84ff" fillOpacity="0.1" stroke="#0a84ff" strokeWidth="1.2"/>
-        <rect x="12" y="12" width="8" height="8" rx="2" fill="#0a84ff" fillOpacity="0.05" stroke="#0a84ff" strokeWidth="1.2"/>
-      </svg>
-    ),
-    tag: 'Captura automática',
-    title: 'Cada ticket, registrado al instante',
-    body: 'InnoApp recoge automáticamente los tickets de tus TPV en cuanto se emiten. Sin exportar archivos, sin hojas de cálculo y sin teclear nada a mano.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <path d="M3 15 L7 9 L11 12 L15 5 L19 8" stroke="#30d158" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="19" cy="8" r="2" fill="#30d158"/>
-      </svg>
-    ),
-    tag: 'Tiempo real',
-    title: 'Tus ventas, al minuto',
-    body: 'Ventas, tickets, ticket medio y evolución del día frente a ayer, actualizados en tiempo real y disponibles desde el móvil o el ordenador.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <path d="M11 3v2M11 17v2M3 11h2M17 11h2" stroke="#ff9f0a" strokeWidth="1.5" strokeLinecap="round"/>
-        <circle cx="11" cy="11" r="4" stroke="#ff9f0a" strokeWidth="1.2"/>
-        <circle cx="11" cy="11" r="1.5" fill="#ff9f0a"/>
-      </svg>
-    ),
-    tag: 'Sucursales',
-    title: 'Compara todos tus locales',
-    body: 'Ranking de sucursales, comparativas entre locales y avisos cuando uno va por debajo de su ritmo habitual. Ideal para cadenas y franquicias.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <rect x="3" y="6" width="16" height="11" rx="2" stroke="#bf5af2" strokeWidth="1.2"/>
-        <path d="M7 6V5a4 4 0 0 1 8 0v1" stroke="#bf5af2" strokeWidth="1.2" strokeLinecap="round"/>
-        <circle cx="11" cy="11.5" r="1.5" fill="#bf5af2"/>
-      </svg>
-    ),
-    tag: 'Seguridad',
-    title: 'Datos soberanos, arquitectura confiable',
-    body: 'ISO 27001, SOC 2 Type II, GDPR. Cifrado end-to-end, control granular de accesos y auditoría completa. Tus datos no van a ninguna parte que no apruebes.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <path d="M4 11h14M4 7h10M4 15h7" stroke="#5ac8fa" strokeWidth="1.5" strokeLinecap="round"/>
-      </svg>
-    ),
-    tag: 'Asistente IA',
-    title: 'Pregunta a tus datos',
-    body: '«¿Qué local vende más hoy?» o «¿Cómo vamos frente a la semana pasada?». Escribe la pregunta y obtén la respuesta al instante, en lenguaje natural.',
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <path d="M11 3 L20 8 V14 L11 19 L2 14 V8 Z" stroke="#ff375f" strokeWidth="1.2"/>
-        <path d="M11 3 V19M2 8 L11 13 L20 8" stroke="#ff375f" strokeWidth="1.2" strokeOpacity="0.4"/>
-      </svg>
-    ),
-    tag: 'Productos',
-    title: 'Qué vendes y cuándo lo vendes',
-    body: 'Productos más vendidos, horas punta y tendencias por día de la semana para ajustar compras, turnos y promociones con datos reales.',
-  },
+const featureIcons = [
+  <svg key="capture" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <rect x="2" y="2" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.2" stroke="#8cf4ee" strokeWidth="1.2"/>
+    <rect x="12" y="2" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.1" stroke="#8cf4ee" strokeWidth="1.2"/>
+    <rect x="2" y="12" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.1" stroke="#8cf4ee" strokeWidth="1.2"/>
+    <rect x="12" y="12" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.05" stroke="#8cf4ee" strokeWidth="1.2"/>
+  </svg>,
+  <svg key="panel" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <path d="M3 15 L7 9 L11 12 L15 5 L19 8" stroke="#59b2b0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="19" cy="8" r="2" fill="#59b2b0"/>
+  </svg>,
+  <svg key="branches" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <path d="M11 3v2M11 17v2M3 11h2M17 11h2" stroke="#c5efec" strokeWidth="1.5" strokeLinecap="round"/>
+    <circle cx="11" cy="11" r="4" stroke="#c5efec" strokeWidth="1.2"/>
+    <circle cx="11" cy="11" r="1.5" fill="#c5efec"/>
+  </svg>,
+  <svg key="security" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <rect x="3" y="6" width="16" height="11" rx="2" stroke="#8cf4ee" strokeWidth="1.2"/>
+    <path d="M7 6V5a4 4 0 0 1 8 0v1" stroke="#8cf4ee" strokeWidth="1.2" strokeLinecap="round"/>
+    <circle cx="11" cy="11.5" r="1.5" fill="#8cf4ee"/>
+  </svg>,
+  <svg key="assistant" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <path d="M4 11h14M4 7h10M4 15h7" stroke="#59b2b0" strokeWidth="1.5" strokeLinecap="round"/>
+  </svg>,
+  <svg key="products" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <path d="M11 3 L20 8 V14 L11 19 L2 14 V8 Z" stroke="#c5efec" strokeWidth="1.2"/>
+    <path d="M11 3 V19M2 8 L11 13 L20 8" stroke="#c5efec" strokeWidth="1.2" strokeOpacity="0.4"/>
+  </svg>,
 ]
 
-function Features() {
+function Features({ c }: { c: Content }) {
   return (
     <section id="plataforma" className="scroll-mt-16 py-28 px-6 section-gradient-left">
       <div className="max-w-5xl mx-auto">
         <div className="mb-16 max-w-2xl">
-          <div className="font-mono-data text-[12px] text-[#0a84ff] uppercase tracking-[0.15em] mb-4">Plataforma</div>
-          <h2 className="font-display font-800 text-[clamp(32px,5vw,56px)] leading-[1.0] tracking-tight text-white mb-5">
-            Todo lo que pasa en tus cajas,<br/>en un solo panel.
-          </h2>
-          <p className="text-[17px] text-[#86868b] leading-relaxed">
-            Hostelería, retail o una cadena con decenas de locales: InnoApp convierte la actividad de tus TPV en información clara para decidir cada día.
-          </p>
+          <Eyebrow>{c.featuresIntro.eyebrow}</Eyebrow>
+          <h2 className="font-700 text-[clamp(28px,4.4vw,48px)] leading-[1.1] tracking-tight text-white mb-5">{c.featuresIntro.title}</h2>
+          <p className="text-[17px] text-muted leading-relaxed">{c.featuresIntro.sub}</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-px bg-white/[0.05] rounded-2xl overflow-hidden">
-          {features.map(f => (
+          {c.features.map((f, i) => (
             <div key={f.tag} className="data-card p-7 flex flex-col gap-4 group cursor-default">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-white/[0.04] group-hover:bg-white/[0.07] transition-colors">
-                  {f.icon}
-                </div>
-                <span className="font-mono-data text-[11px] text-[#86868b] uppercase tracking-wider">{f.tag}</span>
+                <div className="p-2 rounded-lg bg-white/[0.04] group-hover:bg-white/[0.07] transition-colors">{featureIcons[i]}</div>
+                <span className="font-mono-data text-[11px] text-muted uppercase tracking-wider">{f.tag}</span>
               </div>
-              <h3 className="font-display font-700 text-[18px] text-white leading-snug">{f.title}</h3>
-              <p className="text-[14px] text-[#86868b] leading-relaxed flex-1">{f.body}</p>
+              <h3 className="font-600 text-[18px] text-white leading-snug">{f.title}</h3>
+              <p className="text-[14px] text-muted leading-relaxed flex-1">{f.body}</p>
             </div>
           ))}
         </div>
@@ -337,45 +168,25 @@ function Features() {
 }
 
 // ── How it works ───────────────────────────────────────────────────────────
-function HowItWorks() {
-  const steps = [
-    {
-      num: '01',
-      title: 'Conecta tus TPV',
-      body: 'InnoApp se integra con los sistemas de venta que ya usas. Sin cambiar de TPV ni tu forma de trabajar.',
-    },
-    {
-      num: '02',
-      title: 'Procesamos cada ticket',
-      body: 'Los tickets se capturan automáticamente y se procesan en la nube en tiempo real: importes, productos, horas y sucursal.',
-    },
-    {
-      num: '03',
-      title: 'Decide con datos',
-      body: 'Consulta el dashboard o pregunta al asistente de IA qué está pasando en tu negocio, desde el primer día.',
-    },
-  ]
+function HowItWorks({ c }: { c: Content }) {
   return (
-    <section id="como-funciona" className="scroll-mt-16 py-28 px-6 bg-[#0d0d0f] section-gradient-right">
+    <section id="como-funciona" className="scroll-mt-16 py-28 px-6 bg-ground-2 section-gradient-right">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <div className="font-mono-data text-[12px] text-[#0a84ff] uppercase tracking-[0.15em] mb-4">Cómo funciona</div>
-          <h2 className="font-display font-800 text-[clamp(32px,5vw,52px)] leading-tight tracking-tight text-white">
-            Del ticket a la decisión,<br/>en tiempo real.
-          </h2>
+          <Eyebrow>{c.how.eyebrow}</Eyebrow>
+          <h2 className="font-700 text-[clamp(28px,4.4vw,46px)] leading-tight tracking-tight text-white">{c.how.title}</h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 relative">
-          {/* connecting line */}
           <div className="hidden md:block absolute top-10 left-[16.67%] right-[16.67%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"/>
 
-          {steps.map(s => (
-            <div key={s.num} className="text-center flex flex-col items-center gap-5">
-              <div className="w-20 h-20 rounded-full glow-border flex items-center justify-center bg-[#0d0d0f]">
-                <span className="font-mono-data font-600 text-[22px] text-[#0a84ff]">{s.num}</span>
+          {c.how.steps.map((s, i) => (
+            <div key={s.title} className="text-center flex flex-col items-center gap-5">
+              <div className="w-20 h-20 rounded-full glow-border flex items-center justify-center bg-ground-2">
+                <span className="font-mono-data font-600 text-[22px] text-brand-primary">{String(i + 1).padStart(2, '0')}</span>
               </div>
-              <h3 className="font-display font-700 text-[20px] text-white">{s.title}</h3>
-              <p className="text-[14px] text-[#86868b] leading-relaxed max-w-xs">{s.body}</p>
+              <h3 className="font-600 text-[19px] text-white">{s.title}</h3>
+              <p className="text-[14px] text-muted leading-relaxed max-w-xs">{s.body}</p>
             </div>
           ))}
         </div>
@@ -384,214 +195,109 @@ function HowItWorks() {
   )
 }
 
-// ── Testimonials ───────────────────────────────────────────────────────────
-const testimonials = [
-  {
-    quote: 'InnoApp nos permitió identificar $4M en ingresos ocultos que no veíamos. En 6 semanas.',
-    name: 'Ana García',
-    role: 'CEO, Retail Group MX',
-    avatar: 'AG',
-    color: '#0a84ff',
-  },
-  {
-    quote: 'Por fin nuestros datos de marketing, ventas y operaciones hablan el mismo idioma. Transformador.',
-    name: 'Carlos Reyes',
-    role: 'CDO, FinTech Latam',
-    avatar: 'CR',
-    color: '#30d158',
-  },
-  {
-    quote: 'Redujimos el churn en un 31% en tres meses usando los modelos predictivos de InnoApp.',
-    name: 'María Torres',
-    role: 'VP Product, EdTech Scale-up',
-    avatar: 'MT',
-    color: '#bf5af2',
-  },
-]
-
-function Testimonials() {
+// ── Casos de uso (ejemplos ilustrativos, no clientes) ──────────────────────
+function UseCases({ c }: { c: Content }) {
+  const { useCases } = c
   return (
     <section id="casos-de-uso" className="scroll-mt-16 py-28 px-6">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <div className="font-mono-data text-[12px] text-[#0a84ff] uppercase tracking-[0.15em] mb-4">Casos reales</div>
-          <h2 className="font-display font-800 text-[clamp(32px,5vw,52px)] leading-tight tracking-tight text-white">
-            Resultados que hablan<br/>por sí solos.
-          </h2>
+          <Eyebrow>{useCases.eyebrow}</Eyebrow>
+          <h2 className="font-700 text-[clamp(28px,4.4vw,46px)] leading-tight tracking-tight text-white">{useCases.title}</h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {testimonials.map(t => (
-            <div key={t.name} className="data-card rounded-2xl p-7 flex flex-col gap-5">
-              <div className="text-[20px] leading-none text-[#86868b]">"</div>
-              <p className="font-display font-500 text-[17px] text-white leading-snug flex-1">
-                {t.quote}
-              </p>
-              <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center font-mono-data font-600 text-[12px] text-white"
-                  style={{ background: `${t.color}33`, border: `1px solid ${t.color}55` }}
-                >
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className="font-display font-600 text-[14px] text-white">{t.name}</div>
-                  <div className="font-mono-data text-[11px] text-[#86868b]">{t.role}</div>
-                </div>
+          {useCases.items.map(item => (
+            <article key={item.title} className="data-card rounded-2xl p-7 flex flex-col gap-5">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-600 text-[18px] text-white leading-snug">{item.title}</h3>
+                <span className="shrink-0 rounded-full border border-dashed border-brand-light/40 px-2.5 py-0.5 font-mono-data text-[10px] uppercase tracking-wider text-brand-light">
+                  {useCases.badge}
+                </span>
               </div>
-            </div>
+              {([
+                [useCases.labels.situation, item.situation],
+                [useCases.labels.sees, item.sees],
+                [useCases.labels.decision, item.decision],
+              ] as const).map(([label, text]) => (
+                <div key={label}>
+                  <div className="font-mono-data text-[11px] text-brand-primary uppercase tracking-wider mb-1.5">{label}</div>
+                  <p className="text-[14px] text-muted leading-relaxed">{text}</p>
+                </div>
+              ))}
+            </article>
           ))}
         </div>
+        <p className="mt-8 text-center text-[13px] text-muted">{useCases.footnote}</p>
       </div>
     </section>
   )
 }
 
-// ── Integrations ───────────────────────────────────────────────────────────
-const integrations = [
-  'Salesforce','HubSpot','Stripe','Google Analytics','BigQuery','Snowflake',
-  'PostgreSQL','Shopify','Slack','Notion','Zendesk','SAP',
-]
-
-function Integrations() {
+// ── Integraciones ──────────────────────────────────────────────────────────
+function Integrations({ c }: { c: Content }) {
   return (
-    <section id="integraciones" className="scroll-mt-16 py-20 px-6 bg-[#0d0d0f] border-y border-white/[0.06]">
+    <section id="integraciones" className="scroll-mt-16 py-20 px-6 bg-ground-2 border-y border-white/[0.06]">
       <div className="max-w-5xl mx-auto text-center">
-        <p className="font-mono-data text-[12px] text-[#86868b] uppercase tracking-widest mb-10">
-          Conectado con las herramientas que ya usas
-        </p>
+        <p className="font-mono-data text-[12px] text-muted uppercase tracking-widest mb-10">{c.integrations.title}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          {integrations.map(name => (
-            <div
-              key={name}
-              className="data-card rounded-full px-5 py-2.5 text-[13px] font-medium text-[#86868b] hover:text-white transition-colors cursor-default"
-            >
+          {c.integrations.items.map(name => (
+            <div key={name} className="data-card rounded-full px-5 py-2.5 text-[13px] font-medium text-white/80 cursor-default">
               {name}
             </div>
           ))}
-          <div className="data-card rounded-full px-5 py-2.5 text-[13px] font-medium text-[#0a84ff]">
-            +168 más →
-          </div>
         </div>
       </div>
     </section>
   )
 }
 
-// ── Pricing ────────────────────────────────────────────────────────────────
-function Pricing() {
-  const [annual, setAnnual] = useState(true)
-  const plans = [
-    {
-      name: 'Starter',
-      price: annual ? '149 €' : '189 €',
-      period: annual ? '/mes · facturado anual' : '/mes',
-      desc: 'Para negocios con uno o dos locales que quieren controlar sus ventas.',
-      features: ['Hasta 2 sucursales','Captura automática de tickets','Dashboard en tiempo real','3 usuarios','Soporte por email'],
-      cta: 'Empieza gratis',
-      highlight: false,
-    },
-    {
-      name: 'Growth',
-      price: annual ? '399 €' : '499 €',
-      period: annual ? '/mes · facturado anual' : '/mes',
-      desc: 'Para negocios en crecimiento con varios locales.',
-      features: ['Hasta 10 sucursales','Usuarios ilimitados','Asistente IA incluido','Comparativas entre sucursales','Alertas en tiempo real','SLA 99.9%','Soporte prioritario'],
-      cta: 'Empieza prueba gratuita',
-      highlight: true,
-    },
-    {
-      name: 'Enterprise',
-      price: 'A medida',
-      period: '',
-      desc: 'Para cadenas y franquicias con necesidades específicas.',
-      features: ['Sucursales ilimitadas','Integración a medida con tu TPV o ERP','SSO + SAML','Contrato privado de datos','Data Scientist dedicado','SLA 99.99%','Onboarding ejecutivo'],
-      cta: 'Hablar con ventas',
-      highlight: false,
-    },
-  ]
-
+// ── Planes (sin precios) ───────────────────────────────────────────────────
+function Plans({ c }: { c: Content }) {
   return (
-    <section id="precios" className="scroll-mt-16 py-28 px-6">
+    <section id="planes" className="scroll-mt-16 py-28 px-6">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="font-mono-data text-[12px] text-[#0a84ff] uppercase tracking-[0.15em] mb-4">Precios</div>
-          <h2 className="font-display font-800 text-[clamp(32px,5vw,52px)] leading-tight tracking-tight text-white mb-6">
-            Transparente. Predecible.<br/>Sin sorpresas.
-          </h2>
-          <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.08] rounded-full p-1">
-            <button
-              type="button"
-              onClick={() => setAnnual(false)}
-              className={`text-[13px] font-medium px-4 py-1.5 rounded-full transition-all ${!annual ? 'bg-white text-black' : 'text-[#86868b]'}`}
-              aria-pressed={!annual}
-            >
-              Mensual
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnnual(true)}
-              className={`text-[13px] font-medium px-4 py-1.5 rounded-full transition-all ${annual ? 'bg-white text-black' : 'text-[#86868b]'}`}
-              aria-pressed={annual}
-            >
-              Anual <span className="text-[#30d158]">-20%</span>
-            </button>
-          </div>
+        <div className="text-center mb-14">
+          <Eyebrow>{c.plans.eyebrow}</Eyebrow>
+          <h2 className="font-700 text-[clamp(28px,4.4vw,46px)] leading-tight tracking-tight text-white mb-5">{c.plans.title}</h2>
+          <p className="text-[16px] text-muted max-w-xl mx-auto">{c.plans.sub}</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4">
-          {plans.map(p => (
+        <div className="grid md:grid-cols-3 gap-4 items-stretch">
+          {c.plans.items.map(p => (
             <div
               key={p.name}
-              className={`rounded-2xl p-7 flex flex-col gap-6 relative overflow-hidden ${
-                p.highlight
-                  ? 'bg-[#0a84ff] border border-[#0a84ff]'
-                  : 'data-card'
+              className={`rounded-2xl p-7 flex flex-col gap-6 ${
+                p.highlight ? 'bg-brand-dark2/60 border border-brand-primary/50 shadow-[0_0_0_3px_rgba(140,244,238,0.06),0_24px_60px_-30px_rgba(140,244,238,0.45)]' : 'data-card'
               }`}
             >
-              {p.highlight && (
-                <div className="absolute top-0 inset-x-0 h-px bg-white/30"/>
-              )}
               <div>
-                <div className={`font-mono-data text-[12px] uppercase tracking-wider mb-2 ${p.highlight ? 'text-white/60' : 'text-[#86868b]'}`}>
-                  {p.name}
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className={`font-display font-800 text-[40px] leading-none ${p.highlight ? 'text-white' : 'text-white'}`}>
-                    {p.price}
-                  </span>
-                </div>
-                {p.period && (
-                  <div className={`font-mono-data text-[11px] mt-1 ${p.highlight ? 'text-white/60' : 'text-[#86868b]'}`}>
-                    {p.period}
-                  </div>
-                )}
-                <p className={`text-[13px] mt-3 leading-relaxed ${p.highlight ? 'text-white/80' : 'text-[#86868b]'}`}>
-                  {p.desc}
+                <div className="font-mono-data text-[12px] uppercase tracking-wider mb-2 text-brand-primary">{p.name}</div>
+                <div className="font-700 text-[28px] leading-tight text-white">{p.indicators}</div>
+                <p className="text-[13px] mt-3 leading-relaxed text-muted">
+                  <span className="text-white/80 font-medium">{c.plans.whoLabel}: </span>{p.forWho}
                 </p>
               </div>
 
               <ul className="flex flex-col gap-2.5 flex-1">
-                {p.features.map(f => (
+                {p.includes.map(f => (
                   <li key={f} className="flex items-start gap-2.5">
-                    <svg className="w-4 h-4 flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7" fill={p.highlight ? 'rgba(255,255,255,0.2)' : 'rgba(10,132,255,0.15)'}/>
-                      <path d="M5 8l2 2 4-4" stroke={p.highlight ? 'white' : '#0a84ff'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <svg className="w-4 h-4 flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="8" r="7" fill="rgba(140,244,238,0.15)"/>
+                      <path d="M5 8l2 2 4-4" stroke="#8cf4ee" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                    <span className={`text-[13px] leading-snug ${p.highlight ? 'text-white' : 'text-[#86868b]'}`}>{f}</span>
+                    <span className="text-[13px] leading-snug text-white/85">{f}</span>
                   </li>
                 ))}
               </ul>
 
               <a
-                href={buildWhatsAppUrl(`Hola, quiero más información sobre el plan ${p.name} de InnoApp.`)}
+                href={planUrl(c, p.name, p.indicators)}
                 target="_blank"
                 rel="noreferrer"
-                className={`w-full py-3 rounded-full font-semibold text-[14px] transition-all ${
-                  p.highlight
-                    ? 'bg-white text-[#0a84ff] hover:bg-white/90'
-                    : 'border border-white/15 text-white hover:border-[#0a84ff]/50 hover:bg-[#0a84ff]/10'
-                } text-center`}
+                className={`w-full py-3 rounded-full text-[14px] text-center ${
+                  p.highlight ? primaryButton : 'border border-white/15 text-white font-semibold hover:border-brand-primary/50 hover:bg-brand-primary/10 transition-colors'
+                }`}
               >
                 {p.cta}
               </a>
@@ -603,34 +309,25 @@ function Pricing() {
   )
 }
 
-// ── CTA Final ──────────────────────────────────────────────────────────────
-function FinalCTA() {
+// ── CTA final ──────────────────────────────────────────────────────────────
+function FinalCTA({ c }: { c: Content }) {
   return (
-    <section id="cta" className="scroll-mt-16 py-28 px-6 bg-[#0d0d0f] border-t border-white/[0.06] relative overflow-hidden">
+    <section id="cta" className="scroll-mt-16 py-28 px-6 bg-ground-2 border-t border-white/[0.06] relative overflow-hidden">
       <div className="absolute inset-0 hero-gradient"/>
       <div className="relative max-w-3xl mx-auto text-center">
-        <div className="font-mono-data text-[12px] text-[#0a84ff] uppercase tracking-[0.15em] mb-6">Empieza hoy</div>
-        <h2 className="font-display font-900 text-[clamp(40px,6vw,72px)] leading-[0.96] tracking-tight text-white mb-6">
-          Tu competencia ya<br/>
-          <span className="shimmer-text">usa sus datos.</span>
+        <Eyebrow className="mb-6">{c.finalCta.eyebrow}</Eyebrow>
+        <h2 className="font-700 text-[clamp(32px,5.6vw,60px)] leading-[1.08] tracking-tight text-white mb-6">
+          {c.finalCta.titleA}<br/>
+          <span className="shimmer-text">{c.finalCta.titleB}</span>
         </h2>
-        <p className="text-[18px] text-[#86868b] leading-relaxed mb-10 max-w-xl mx-auto">
-          14 días gratis. Sin límites. Sin tarjeta de crédito. Solo resultados.
-        </p>
+        <p className="text-[18px] text-muted leading-relaxed mb-10 max-w-xl mx-auto">{c.finalCta.sub}</p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={CONTACT_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex items-center gap-2 bg-[#0a84ff] hover:bg-[#0070d8] text-white font-semibold text-[16px] px-10 py-4 rounded-full transition-all duration-300 hover:scale-105"
-          >
-            Empieza gratis ahora
-            <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 16 16">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+          <a href={contactUrl(c)} target="_blank" rel="noreferrer" className={`group flex items-center gap-2 text-[16px] px-10 py-4 rounded-full hover:scale-105 ${primaryButton}`}>
+            {c.finalCta.cta}
+            {arrow}
           </a>
-          <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="text-[#86868b] hover:text-white text-[15px] font-medium transition-colors">
-            Hablar con un experto →
+          <a href={contactUrl(c)} target="_blank" rel="noreferrer" className="text-muted hover:text-white text-[15px] font-medium transition-colors">
+            {c.finalCta.secondary}
           </a>
         </div>
       </div>
@@ -638,106 +335,47 @@ function FinalCTA() {
   )
 }
 
-// ── Footer ─────────────────────────────────────────────────────────────────
-function Footer() {
-  const cols = [
-    {
-      title: 'Producto',
-      links: [
-        { label: 'Plataforma', href: '#plataforma' },
-        { label: 'Integraciones', href: '#integraciones' },
-        { label: 'Seguridad', href: '#plataforma' },
-        { label: 'Precios', href: '#precios' },
-      ],
-    },
-    {
-      title: 'Empresa',
-      links: [
-        { label: 'Casos de uso', href: '#casos-de-uso' },
-        { label: 'Cómo funciona', href: '#como-funciona' },
-        { label: 'Contacto', href: '#cta' },
-      ],
-    },
-    {
-      title: 'Recursos',
-      links: [
-        { label: 'Demo interactiva', href: '#demo' },
-        { label: 'Datos', href: '#datos' },
-      ],
-    },
-    {
-      title: 'Legal',
-      links: [
-        { label: 'Privacidad', href: '#cta' },
-        { label: 'Términos', href: '#cta' },
-        { label: 'Cookies', href: '#cta' },
-      ],
-    },
-  ]
+// ── Portada de un país ─────────────────────────────────────────────────────
+function Landing({ c }: { c: Content }) {
+  useSeo(c, `/${c.country}`)
   return (
-    <footer className="bg-black border-t border-white/[0.06] px-6 pt-16 pb-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid md:grid-cols-5 gap-12 mb-16">
-          <div className="md:col-span-1">
-            <a href="#inicio" className="inline-flex mb-4" aria-label="Volver al inicio">
-              <img src="/images/innoapp-logo-header.svg" alt="InnoApp" className="h-7 w-auto"/>
-            </a>
-            <p className="text-[13px] text-[#86868b] leading-relaxed mb-5">
-              Analítica de ventas automática para negocios con TPV. Simple y eficiente.
-            </p>
-            <div className="flex gap-3">
-              {['Twitter','LinkedIn','GitHub'].map(s => (
-                <span key={s} title={s} className="w-8 h-8 rounded-full border border-white/[0.08] flex items-center justify-center text-[#86868b] text-[11px] font-mono-data">
-                  {s[0]}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {cols.map(col => (
-            <div key={col.title}>
-              <div className="font-mono-data text-[11px] text-[#86868b] uppercase tracking-widest mb-4">{col.title}</div>
-              <ul className="space-y-3">
-                {col.links.map(link => (
-                  <li key={link.label}>
-                    <a href={link.href} className="text-[13px] text-[#86868b] hover:text-white transition-colors">{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="border-t border-white/[0.06] pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-          <p className="font-mono-data text-[12px] text-[#86868b]">
-            © {new Date().getFullYear()} InnoApp. Todos los derechos reservados.
-          </p>
-          <p className="font-mono-data text-[12px] text-[#86868b]">
-            Hecho con datos. Potenciado por innovación.
-          </p>
-        </div>
-      </div>
-    </footer>
+    <div className="bg-ground font-display">
+      <Nav c={c} page="landing"/>
+      <main>
+        <Hero c={c}/>
+        <Ticker c={c}/>
+        <Claims c={c}/>
+        <Features c={c}/>
+        <HowItWorks c={c}/>
+        <Integrations c={c}/>
+        <UseCases c={c}/>
+        <Plans c={c}/>
+        <FinalCTA c={c}/>
+      </main>
+      <Footer c={c}/>
+    </div>
   )
 }
 
-// ── App ────────────────────────────────────────────────────────────────────
+// ── App: rutas /es, /co y sus páginas de privacidad ────────────────────────
 export default function App() {
-  return (
-    <div className="bg-black font-display">
-      <Nav />
-      <main>
-        <Hero />
-        <Ticker />
-        <Stats />
-        <Features />
-        <HowItWorks />
-        <Integrations />
-        <Testimonials />
-        <Pricing />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </div>
-  )
+  const path = usePath()
+  const route = resolveRoute(path)
+  const redirectTo = route.kind === 'redirect' ? route.to : null
+
+  useEffect(() => {
+    if (redirectTo) navigate(redirectTo, { replace: true })
+  }, [redirectTo])
+
+  // Tras cambiar de ruta: ir a la sección del hash o al inicio
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    const target = id ? document.getElementById(id) : null
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo(0, 0)
+  }, [path])
+
+  if (route.kind === 'redirect') return null
+  const content = contents[route.country]
+  return route.kind === 'privacy' ? <Privacy c={content}/> : <Landing c={content}/>
 }

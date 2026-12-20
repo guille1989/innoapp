@@ -2,22 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fuentes servidas desde el propio proyecto (@fontsource-variable, importadas en main.tsx) */
+/* Fuentes servidas desde el propio proyecto (@fontsource, importadas en main.tsx) */
 :root {
   color-scheme: dark;
 
-  --font-display: 'Outfit Variable', sans-serif;
-  --font-body: 'Outfit Variable', sans-serif;
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
   --font-mono: 'JetBrains Mono Variable', monospace;
 
-  --color-ink: #f5f5f7;
-  --color-ink-muted: #86868b;
-  --color-ground: #000000;
-  --color-ground-2: #0d0d0f;
-  --color-ground-3: #1a1a1f;
-  --color-accent: #0a84ff;
-  --color-accent-warm: #30d158;
-  --color-accent-signal: #ff375f;
+  --color-ink: #f4f7fb;
+  --color-ink-muted: #a3acc0;
+  --color-ground: #0e1420;
+  --color-ground-2: #131b2a;
+  --color-ground-3: #1f293d;
+  --color-accent: #8cf4ee;
+  --color-button: #59b2b0;
+  --color-on-button: #1f293d;
   --color-border: rgba(255,255,255,0.08);
 }
 
@@ -27,7 +27,7 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #2c2c30 #000000;
+  scrollbar-color: #353d54 #0e1420;
 }
 
 body {
@@ -35,8 +35,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-body);
-  background-color: #000000;
-  color: #f5f5f7;
+  background-color: #0e1420;
+  color: #f4f7fb;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -77,11 +77,11 @@ body {
 .shimmer-text {
   background: linear-gradient(
     105deg,
-    #f5f5f7 0%,
-    #f5f5f7 40%,
-    #0a84ff 50%,
-    #f5f5f7 60%,
-    #f5f5f7 100%
+    #c5efec 0%,
+    #c5efec 35%,
+    #59b2b0 50%,
+    #c5efec 65%,
+    #c5efec 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -91,8 +91,8 @@ body {
 }
 
 .glow-border {
-  border: 1px solid rgba(10, 132, 255, 0.3);
-  box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  border: 1px solid rgba(140, 244, 238, 0.3);
+  box-shadow: 0 0 0 1px rgba(140, 244, 238, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
 .data-card {
@@ -103,19 +103,19 @@ body {
 
 .data-card:hover {
   background: rgba(255,255,255,0.055);
-  border-color: rgba(10, 132, 255, 0.25);
+  border-color: rgba(140, 244, 238, 0.25);
 }
 
 .hero-gradient {
-  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(10,132,255,0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(89,178,176,0.2) 0%, transparent 70%);
 }
 
 .section-gradient-left {
-  background: radial-gradient(ellipse 60% 80% at -10% 50%, rgba(48,209,88,0.07) 0%, transparent 60%);
+  background: radial-gradient(ellipse 60% 80% at -10% 50%, rgba(89,178,176,0.07) 0%, transparent 60%);
 }
 
 .section-gradient-right {
-  background: radial-gradient(ellipse 60% 80% at 110% 50%, rgba(10,132,255,0.08) 0%, transparent 60%);
+  background: radial-gradient(ellipse 60% 80% at 110% 50%, rgba(140,244,238,0.06) 0%, transparent 60%);
 }
 
 .noise-overlay {
@@ -194,8 +194,6 @@ body {
 .font-500 { font-weight: 500; }
 .font-600 { font-weight: 600; }
 .font-700 { font-weight: 700; }
-.font-800 { font-weight: 800; }
-.font-900 { font-weight: 900; }
 
 button,
 a {
@@ -203,7 +201,7 @@ a {
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid #5ac8fa;
+  outline: 2px solid #8cf4ee;
   outline-offset: 3px;
 }
 

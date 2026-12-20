@@ -11,7 +11,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Outfit Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {
@@ -22,6 +22,8 @@ export default {
           dark2: '#353d54',
           light: '#c5efec',
         },
+        ground: { DEFAULT: '#0e1420', 2: '#131b2a' },
+        muted: '#a3acc0',
       },
     },
   },

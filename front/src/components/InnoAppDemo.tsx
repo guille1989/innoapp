@@ -1,4 +1,6 @@
-import { useEffect, useId, useReducer, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useReducer, useRef, useState, type ReactNode } from 'react'
+
+import type { DemoContent, DemoTicket } from '../content/types'
 
 // ── Datos de demostración (ficticios y deterministas) ──────────────────────
 type StepId = 'captura' | 'analisis' | 'asistente'
@@ -27,43 +29,17 @@ const timeline = {
 
 const NBSP = String.fromCharCode(160)
 
-const QUESTION = '¿Cuál es la sucursal que más vende?'
-const ANSWER = `Gran Vía lidera las ventas de hoy con 3.240${NBSP}€, un 18${NBSP}% más que ayer.`
+const DemoCtx = createContext<DemoContent | null>(null)
 
-const totals = {
-  before: { sales: 8420, tickets: 327 },
-  after: { sales: 8458, tickets: 328 },
+function useDemo() {
+  const demo = useContext(DemoCtx)
+  if (!demo) throw new Error('InnoAppDemo requiere un DemoContent')
+  return demo
 }
-
-const newTicket = { id: '0328', branch: 'Gran Vía', terminal: 'TPV 2', items: 3, amount: 38, time: 'ahora' }
-
-const recentTickets = [
-  { id: '0327', branch: 'Malasaña', terminal: 'TPV 1', items: 2, amount: 18.9, time: 'hace 1 min' },
-  { id: '0326', branch: 'Chamberí', terminal: 'TPV 1', items: 5, amount: 42.1, time: 'hace 2 min' },
-  { id: '0325', branch: 'Gran Vía', terminal: 'TPV 3', items: 2, amount: 27.4, time: 'hace 4 min' },
-  { id: '0324', branch: 'Malasaña', terminal: 'TPV 2', items: 3, amount: 31.2, time: 'hace 5 min' },
-]
 
 type BranchStatus = 'online' | 'sending' | 'slow'
 
-const branches: { name: string; before: number; after: number; yesterday: number; status: BranchStatus }[] = [
-  { name: 'Gran Vía', before: 3202, after: 3240, yesterday: 2746, status: 'online' },
-  { name: 'Malasaña', before: 2946, after: 2946, yesterday: 2703, status: 'online' },
-  { name: 'Chamberí', before: 2272, after: 2272, yesterday: 2367, status: 'slow' },
-]
-
-// Ventas acumuladas del día; el último punto es el total en directo
-const hours = ['9h', '10h', '11h', '12h', '13h', '14h', '15h', '16h']
-const todayUntilNow = [310, 980, 1890, 3020, 4560, 5710, 7180]
-const yesterdayCumulative = [290, 900, 1750, 2820, 4210, 5280, 6630, 7816]
-const CHART_MAX = 9000
-
 const groupThousands = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-
-const formatEuro = (value: number, decimals = 0) => {
-  const [int, dec] = value.toFixed(decimals).split('.')
-  return `${groupThousands(int)}${dec ? `,${dec}` : ''}${NBSP}€`
-}
 
 const formatPercent = (value: number, decimals = 1) =>
   `${value > 0 ? '+' : ''}${value.toFixed(decimals).replace('.', ',')}${NBSP}%`
@@ -235,9 +211,9 @@ function WindowChrome() {
         <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]"/>
       </div>
       <div className="flex-1 min-w-0 flex justify-center">
-        <div className="flex items-center justify-center gap-1.5 w-full max-w-[240px] h-6 rounded-md bg-white/[0.04] px-2.5 text-[#86868b]">
+        <div className="flex items-center justify-center gap-1.5 w-full max-w-[240px] h-6 rounded-md bg-white/[0.04] px-2.5 text-muted">
           <Icon className="w-3 h-3 shrink-0">{lockIcon}</Icon>
-          <span className="font-mono-data text-[10px] truncate">app.innoapp.com/panel</span>
+          <span className="font-mono-data text-[10px] truncate">app.theinnoapp.com/panel</span>
         </div>
       </div>
       <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-brand-primary/25 bg-brand-primary/[0.07] px-2 py-0.5 font-mono-data text-[9px] md:text-[10px] text-brand-light">
@@ -257,7 +233,7 @@ function AppHeader() {
         <span className="text-[12px] text-white/80 font-medium truncate">Panel de ventas</span>
       </div>
       <div className="flex items-center gap-3 shrink-0">
-        <span className="hidden sm:inline font-mono-data text-[10px] text-[#86868b]">Hoy · datos ficticios</span>
+        <span className="hidden sm:inline font-mono-data text-[10px] text-muted">Hoy · datos ficticios</span>
         <span className="inline-flex items-center gap-1.5 font-mono-data text-[10px] text-[#30d158]">
           <span className="relative flex w-1.5 h-1.5">
             <span className="absolute inset-0 rounded-full bg-[#30d158] animate-ping opacity-60"/>
@@ -277,17 +253,19 @@ function MetricsPanel({ sales, tickets, focused, flash, className }: {
   flash: boolean
   className: string
 }) {
+  const demo = useDemo()
+  const { metricsLabels: labels, metricsShort: short, deltas, money } = demo
   const metrics = [
-    { label: 'Ventas de hoy', short: 'Ventas hoy', value: formatEuro(sales), delta: formatPercent(7.7) },
-    { label: 'Tickets procesados', short: 'Tickets', value: groupThousands(String(Math.round(tickets))), delta: formatPercent(5.1) },
-    { label: 'Ticket medio', short: 'Ticket medio', value: formatEuro(sales / tickets, 2), delta: formatPercent(2.5) },
+    { label: labels.sales, short: short.sales, value: money(sales), delta: formatPercent(deltas.sales) },
+    { label: labels.units, short: short.units, value: groupThousands(String(Math.round(tickets))), delta: formatPercent(deltas.units) },
+    { label: labels.average, short: short.average, value: money(sales / tickets, 2), delta: formatPercent(deltas.average) },
   ]
 
   return (
     <Panel focused={focused} className={`grid grid-cols-3 divide-x divide-white/[0.06] ${className}`}>
       {metrics.map(metric => (
         <div key={metric.label} className="min-w-0 px-2.5 py-2.5 md:px-4 md:py-3">
-          <div className="font-mono-data text-[9px] md:text-[10px] text-[#86868b] uppercase tracking-wider truncate">
+          <div className="font-mono-data text-[9px] md:text-[10px] text-muted uppercase tracking-wider truncate">
             <span className="lg:hidden">{metric.short}</span>
             <span className="hidden lg:inline">{metric.label}</span>
           </div>
@@ -310,6 +288,7 @@ function SalesChart({ total, drawable, chip, focused, className }: {
   focused: boolean
   className: string
 }) {
+  const { hours, todayUntilNow, yesterdayCumulative, chartMax, money, newTicket, deltas } = useDemo()
   const gradientId = `demo-area-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const { ref, width, height } = useElementSize<HTMLDivElement>()
   const drawn = useGrow(drawable && width > 0)
@@ -318,7 +297,7 @@ function SalesChart({ total, drawable, chip, focused, className }: {
   const innerW = Math.max(width - pad.left - pad.right, 0)
   const innerH = Math.max(height - pad.top - pad.bottom, 0)
   const x = (i: number) => pad.left + (innerW * i) / (hours.length - 1)
-  const y = (value: number) => pad.top + innerH * (1 - value / CHART_MAX)
+  const y = (value: number) => pad.top + innerH * (1 - value / chartMax)
   const today = [...todayUntilNow, total].map((value, i): [number, number] => [x(i), y(value)])
   const yesterday = yesterdayCumulative.map((value, i): [number, number] => [x(i), y(value)])
   const line = smoothPath(today)
@@ -330,9 +309,9 @@ function SalesChart({ total, drawable, chip, focused, className }: {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <PanelTitle>Evolución de ventas</PanelTitle>
-          <div className="font-mono-data text-[10px] text-[#86868b] mt-0.5 truncate">Acumulado del día · {formatPercent(7.7)} vs ayer</div>
+          <div className="font-mono-data text-[10px] text-muted mt-0.5 truncate">Acumulado del día · {formatPercent(deltas.sales)} vs ayer</div>
         </div>
-        <div className="flex items-center gap-3 shrink-0 font-mono-data text-[10px] text-[#86868b]">
+        <div className="flex items-center gap-3 shrink-0 font-mono-data text-[10px] text-muted">
           <span className="inline-flex items-center gap-1.5"><span className="w-3 h-0.5 rounded bg-brand-primary"/>Hoy</span>
           <span className="inline-flex items-center gap-1.5"><span className="w-3 border-t border-dashed border-white/40"/>Ayer</span>
         </div>
@@ -383,7 +362,7 @@ function SalesChart({ total, drawable, chip, focused, className }: {
                   textAnchor={i === 0 ? 'start' : i === hours.length - 1 ? 'end' : 'middle'}
                   className="font-mono-data"
                   fontSize="9"
-                  fill="#86868b"
+                  fill="#a3acc0"
                 >
                   {hour}
                 </text>
@@ -401,14 +380,14 @@ function SalesChart({ total, drawable, chip, focused, className }: {
               className={`absolute -translate-x-full -translate-y-full pr-2 pb-2 font-display font-700 text-[12px] md:text-[13px] text-white tabular-nums whitespace-nowrap transition-opacity duration-500 ${drawn ? 'opacity-100' : 'opacity-0'}`}
               style={{ left: endX, top: endY }}
             >
-              {formatEuro(total)}
+              {money(total)}
             </span>
             {chip && (
               <span
-                className="demo-float-up absolute -translate-x-full whitespace-nowrap rounded-full border border-brand-primary/30 bg-brand-dark/90 px-2 py-0.5 font-mono-data text-[10px] text-brand-primary"
-                style={{ left: endX - 8, top: endY + 10 }}
+                className="demo-float-up absolute whitespace-nowrap rounded-full border border-brand-primary/30 bg-brand-dark/90 px-2 py-0.5 font-mono-data text-[10px] text-brand-primary"
+                style={{ right: width - endX + 8, top: endY + 10 }}
               >
-                +{formatEuro(newTicket.amount)} · {newTicket.branch}
+                +{money(newTicket.amount)} · {newTicket.branch}
               </span>
             )}
           </>
@@ -439,23 +418,24 @@ const statusStyles: Record<BranchStatus, { label: string; dot: string; text: str
   slow: { label: 'Ritmo bajo', dot: 'bg-[#ff9f0a]', text: 'text-[#ff9f0a]' },
 }
 
-function Branches({ granVia, sending, highlight, focused, className }: {
-  granVia: number
+function Branches({ leaderValue, sending, highlight, focused, className }: {
+  leaderValue: number
   sending: boolean
   highlight: boolean
   focused: boolean
   className: string
 }) {
-  const data = branches.map(branch => ({
+  const { branches, money } = useDemo()
+  const data = branches.map((branch, i) => ({
     ...branch,
-    value: branch.name === 'Gran Vía' ? granVia : branch.before,
+    value: i === 0 ? leaderValue : branch.before,
   }))
   const leader = Math.max(...data.map(branch => branch.value))
 
   return (
     <div className={`grid-cols-3 gap-2 md:gap-3 ${className}`}>
       {data.map(branch => {
-        const isGranVia = branch.name === 'Gran Vía'
+        const isGranVia = branch.name === branches[0].name
         const status = statusStyles[isGranVia && sending ? 'sending' : branch.status]
         const isTop = highlight && isGranVia
         const delta = (branch.value / branch.yesterday - 1) * 100
@@ -488,7 +468,7 @@ function Branches({ granVia, sending, highlight, focused, className }: {
               </span>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between gap-1.5">
-              <span className="font-display font-700 text-[14px] md:text-[17px] text-white tabular-nums whitespace-nowrap">{formatEuro(branch.value)}</span>
+              <span className="font-display font-700 text-[14px] md:text-[17px] text-white tabular-nums whitespace-nowrap">{money(branch.value)}</span>
               <span className={`hidden lg:inline font-mono-data text-[10px] ${delta >= 0 ? 'text-[#30d158]' : 'text-[#ff375f]'}`}>
                 {formatPercent(delta, 0)}
               </span>
@@ -509,10 +489,11 @@ function Branches({ granVia, sending, highlight, focused, className }: {
 type CapturePhase = 'idle' | 'pos' | 'cloud' | 'done'
 
 function Pipeline({ phase }: { phase: CapturePhase }) {
+  const { sourceLabel } = useDemo()
   const order: CapturePhase[] = ['idle', 'pos', 'cloud', 'done']
   const current = order.indexOf(phase)
   const nodes = [
-    { label: 'TPV', icon: receiptIcon },
+    { label: sourceLabel, icon: receiptIcon },
     { label: 'Nube', icon: cloudIcon },
     { label: 'Panel', icon: chartIcon },
   ]
@@ -526,7 +507,7 @@ function Pipeline({ phase }: { phase: CapturePhase }) {
           <div key={node.label} className="contents">
             <div
               className={`flex items-center gap-1.5 rounded-full border px-2 py-1 transition-colors duration-300 ${
-                reached ? 'border-brand-primary/35 bg-brand-primary/10 text-brand-primary' : 'border-white/[0.08] text-[#86868b]'
+                reached ? 'border-brand-primary/35 bg-brand-primary/10 text-brand-primary' : 'border-white/[0.08] text-muted'
               }`}
             >
               {working ? <Spinner className="w-3 h-3"/> : <Icon className="w-3 h-3">{node.icon}</Icon>}
@@ -547,9 +528,10 @@ function Pipeline({ phase }: { phase: CapturePhase }) {
   )
 }
 
-type Ticket = typeof newTicket
+type Ticket = DemoTicket
 
 function TicketRow({ ticket, state }: { ticket: Ticket; state: 'processing' | 'captured' | 'normal' }) {
+  const { money, unitSingular, itemsLabel } = useDemo()
   const processing = state === 'processing'
   return (
     <div
@@ -562,20 +544,20 @@ function TicketRow({ ticket, state }: { ticket: Ticket; state: 'processing' | 'c
       }`}
     >
       {processing && <span className="demo-shimmer absolute inset-0" aria-hidden="true"/>}
-      <span className={`relative w-7 h-7 shrink-0 rounded-md flex items-center justify-center ${processing ? 'bg-brand-primary/15 text-brand-primary' : 'bg-white/[0.05] text-[#86868b]'}`}>
+      <span className={`relative w-7 h-7 shrink-0 rounded-md flex items-center justify-center ${processing ? 'bg-brand-primary/15 text-brand-primary' : 'bg-white/[0.05] text-muted'}`}>
         {processing ? <Spinner/> : <Icon>{receiptIcon}</Icon>}
       </span>
       <div className="relative flex-1 min-w-0">
         <div className="text-[12px] text-white font-medium truncate">
-          Ticket #{ticket.id} <span className="text-[#86868b] font-normal">· {ticket.branch}</span>
+          {unitSingular} #{ticket.id} <span className="text-muted font-normal">· {ticket.branch}</span>
         </div>
-        <div className={`font-mono-data text-[10px] truncate ${processing ? 'text-brand-primary' : 'text-[#86868b]'}`}>
-          {processing ? 'Procesando en la nube…' : `${ticket.terminal} · ${ticket.items} artículos · ${ticket.time}`}
+        <div className={`font-mono-data text-[10px] truncate ${processing ? 'text-brand-primary' : 'text-muted'}`}>
+          {processing ? 'Procesando en la nube…' : `${ticket.terminal} · ${ticket.items} ${itemsLabel} · ${ticket.time}`}
         </div>
       </div>
       <div className="relative shrink-0 text-right">
         <div className={`text-[12px] font-semibold tabular-nums transition-opacity ${processing ? 'text-white/50' : 'text-white'}`}>
-          {formatEuro(ticket.amount, 2)}
+          {money(ticket.amount, 2)}
         </div>
         {state === 'captured' && (
           <span className="demo-pop inline-flex items-center gap-0.5 font-mono-data text-[9px] text-[#30d158]">
@@ -595,13 +577,14 @@ function ActivityFeed({ phase, ticketShown, highlightNew, focused, className }: 
   focused: boolean
   className: string
 }) {
+  const { newTicket, recentTickets, activityTitle, activitySubtitle } = useDemo()
   const newState = phase === 'pos' || phase === 'cloud' ? 'processing' : highlightNew ? 'captured' : 'normal'
 
   return (
     <Panel focused={focused} className={`flex-col min-h-0 p-3 md:p-4 ${className}`}>
       <div className="flex items-center justify-between gap-2 mb-2.5">
-        <PanelTitle>Actividad reciente</PanelTitle>
-        <span className="md:hidden lg:inline font-mono-data text-[10px] text-[#86868b] truncate">Tickets en tiempo real</span>
+        <PanelTitle>{activityTitle}</PanelTitle>
+        <span className="md:hidden lg:inline font-mono-data text-[10px] text-muted truncate">{activitySubtitle}</span>
       </div>
       <Pipeline phase={phase}/>
       <ul className="mt-2.5 flex-1 min-h-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
@@ -637,6 +620,11 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
   focused: boolean
   className: string
 }) {
+  const { question, branches, money } = useDemo()
+  const leader = branches[0]
+  const answerAmount = money(leader.after)
+  const answerPct = Math.round((leader.after / leader.yesterday - 1) * 100)
+  const answer = `${leader.name} lidera las ventas de hoy con ${answerAmount}, un ${answerPct}${NBSP}% más que ayer.`
   const idle = !active || t < timeline.questionStart
   const typing = active && t >= timeline.questionStart && t < timeline.questionSent
   const sent = active && t >= timeline.questionSent
@@ -645,9 +633,9 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
 
   const richAnswer = (
     <>
-      <strong className="font-semibold text-brand-primary">Gran Vía</strong> lidera las ventas de hoy con{' '}
-      <strong className="font-semibold text-white">3.240&nbsp;€</strong>, un{' '}
-      <span className="text-[#30d158]">18&nbsp;% más</span> que ayer.
+      <strong className="font-semibold text-brand-primary">{leader.name}</strong> lidera las ventas de hoy con{' '}
+      <strong className="font-semibold text-white">{answerAmount}</strong>, un{' '}
+      <span className="text-[#30d158]">{answerPct}&nbsp;% más</span> que ayer.
     </>
   )
 
@@ -658,7 +646,7 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
           <span className="text-brand-primary"><Icon className="w-3.5 h-3.5">{sparkIcon}</Icon></span>
           <PanelTitle>Asistente IA</PanelTitle>
         </div>
-        <span className="md:hidden lg:inline font-mono-data text-[10px] text-[#86868b] truncate">Pregunta a tus datos</span>
+        <span className="md:hidden lg:inline font-mono-data text-[10px] text-muted truncate">Pregunta a tus datos</span>
       </div>
 
       <div className="flex-1 min-h-0 flex flex-col justify-end gap-2 overflow-hidden py-2.5">
@@ -668,12 +656,12 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
             onClick={onAsk}
             className="self-start max-w-full text-left rounded-xl border border-white/[0.08] bg-white/[0.03] hover:border-brand-primary/40 hover:bg-brand-primary/[0.06] px-2.5 py-1.5 text-[11px] text-white/80 transition-colors"
           >
-            <span className="text-brand-primary">Prueba: </span>{QUESTION}
+            <span className="text-brand-primary">Prueba: </span>{question}
           </button>
         )}
         {sent && (
           <div className="demo-fade-in self-end max-w-[88%] rounded-2xl rounded-br-md border border-brand-primary/20 bg-brand-primary/[0.14] px-3 py-1.5 text-[12px] text-white">
-            {QUESTION}
+            {question}
           </div>
         )}
         {thinking && (
@@ -690,7 +678,7 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
           <div className="demo-fade-in self-start flex items-start gap-2 max-w-[94%]">
             <AssistantAvatar/>
             <div className="rounded-2xl rounded-bl-md border border-white/[0.08] bg-white/[0.05] px-3 py-2 text-[12px] leading-relaxed text-white/85">
-              <Typewriter key={`answer-${run}`} text={ANSWER} speed={16} instant={instant} rich={richAnswer}/>
+              <Typewriter key={`answer-${run}`} text={answer} speed={16} instant={instant} rich={richAnswer}/>
             </div>
           </div>
         )}
@@ -700,14 +688,14 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
         <span className="flex-1 min-w-0 truncate text-[12px]">
           {typing ? (
             <span className="text-white">
-              <Typewriter key={`question-${run}`} text={QUESTION} speed={34} instant={instant}/>
+              <Typewriter key={`question-${run}`} text={question} speed={34} instant={instant}/>
               <span className="inline-block w-px h-3 ml-px align-middle bg-brand-primary animate-pulse"/>
             </span>
           ) : (
-            <span className="text-[#86868b]">Pregunta a tus datos…</span>
+            <span className="text-muted">Pregunta a tus datos…</span>
           )}
         </span>
-        <span className={`w-6 h-6 shrink-0 rounded-lg flex items-center justify-center transition-colors ${typing ? 'bg-brand-primary text-brand-dark' : 'bg-white/[0.06] text-[#86868b]'}`}>
+        <span className={`w-6 h-6 shrink-0 rounded-lg flex items-center justify-center transition-colors ${typing ? 'bg-brand-primary text-brand-dark' : 'bg-white/[0.06] text-muted'}`}>
           <Icon className="w-3 h-3">{sendIcon}</Icon>
         </span>
       </div>
@@ -722,7 +710,7 @@ function PlayPauseButton({ paused, onToggle, className }: { paused: boolean; onT
       onClick={onToggle}
       aria-label={paused ? 'Reproducir demo' : 'Pausar demo'}
       title={paused ? 'Reproducir' : 'Pausar'}
-      className={`w-7 h-7 shrink-0 items-center justify-center rounded-full border border-white/[0.1] text-[#86868b] hover:text-white hover:border-white/25 transition-colors ${className}`}
+      className={`w-7 h-7 shrink-0 items-center justify-center rounded-full border border-white/[0.1] text-muted hover:text-white hover:border-white/25 transition-colors ${className}`}
     >
       <svg viewBox="0 0 16 16" className="w-3 h-3" fill="currentColor" aria-hidden="true">
         {paused ? <path d="M5 3.5v9l7.5-4.5z"/> : <path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z"/>}
@@ -764,7 +752,7 @@ function DemoControls({ message, stepIndex, elapsed, paused, onSelect, onToggleP
               className={`relative overflow-hidden flex items-center justify-center md:justify-start gap-1.5 rounded-lg border px-2 md:px-3 pt-1.5 pb-2 text-[11px] md:text-[12px] font-medium whitespace-nowrap transition-colors ${
                 selected
                   ? 'border-brand-primary/35 bg-brand-primary/[0.08] text-white'
-                  : 'border-white/[0.07] text-[#86868b] hover:text-white hover:border-white/15'
+                  : 'border-white/[0.07] text-muted hover:text-white hover:border-white/15'
               }`}
             >
               <span className={`hidden sm:flex w-4 h-4 shrink-0 rounded-full items-center justify-center font-mono-data text-[9px] ${selected ? 'bg-brand-primary text-brand-dark' : 'bg-white/[0.08]'}`}>
@@ -785,11 +773,11 @@ function DemoControls({ message, stepIndex, elapsed, paused, onSelect, onToggleP
   )
 }
 
-function getMessage(step: StepId, t: number) {
+function getMessage(demo: DemoContent, step: StepId, t: number) {
   if (step === 'captura') {
     return t < timeline.ticketCaptured
-      ? { text: 'Recibiendo ticket de TPV Gran Vía…', done: false }
-      : { text: 'Ticket capturado automáticamente', done: true }
+      ? { text: demo.receivingMessage, done: false }
+      : { text: demo.capturedMessage, done: true }
   }
   if (step === 'analisis') {
     return t < timeline.metricsMessage
@@ -798,11 +786,11 @@ function getMessage(step: StepId, t: number) {
   }
   return t < timeline.answerStart
     ? { text: 'Pregunta a tus datos en lenguaje natural', done: false }
-    : { text: 'Respuesta generada a partir de tus tickets', done: true }
+    : { text: 'Respuesta con tus datos de ventas', done: true }
 }
 
 // ── Demo ───────────────────────────────────────────────────────────────────
-export default function InnoAppDemo() {
+export default function InnoAppDemo({ demo }: { demo: DemoContent }) {
   const [reducedMotion] = useState(prefersReducedMotion)
   const [{ step: stepIndex, elapsed, run }, dispatch] = useReducer(demoReducer, { step: 0, elapsed: 0, run: 0 })
   const [userPaused, setUserPaused] = useState(reducedMotion)
@@ -844,18 +832,19 @@ export default function InnoAppDemo() {
   const metricsUpdated = isAssistant || (isAnalysis && t >= timeline.metricsUpdate)
   const flash = isAnalysis && t >= timeline.metricsUpdate && t < timeline.metricsUpdate + 1600
 
-  const sales = useAnimatedNumber(metricsUpdated ? totals.after.sales : totals.before.sales)
-  const tickets = useAnimatedNumber(metricsUpdated ? totals.after.tickets : totals.before.tickets)
-  const granVia = useAnimatedNumber(metricsUpdated ? branches[0].after : branches[0].before)
+  const sales = useAnimatedNumber(metricsUpdated ? demo.totals.after.sales : demo.totals.before.sales)
+  const tickets = useAnimatedNumber(metricsUpdated ? demo.totals.after.units : demo.totals.before.units)
+  const leaderValue = useAnimatedNumber(metricsUpdated ? demo.branches[0].after : demo.branches[0].before)
 
   return (
+    <DemoCtx.Provider value={demo}>
     <div
       ref={ref}
       role="region"
       aria-label="Demo interactiva de InnoApp con datos ficticios"
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }}
       onPointerLeave={() => setHovered(false)}
-      className="relative flex flex-col lg:aspect-[16/10] overflow-hidden rounded-2xl border border-brand-primary/15 bg-[linear-gradient(180deg,#131b2a_0%,#0c111b_50%,#090d14_100%)] text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(140,244,238,0.04)]"
+      className="relative flex flex-col lg:aspect-[16/10] overflow-hidden rounded-2xl border border-brand-primary/15 bg-[linear-gradient(to_bottom,#131b2a_0%,#0c111b_50%,#090d14_100%)] text-left shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_0_1px_rgba(140,244,238,0.04)]"
     >
       <WindowChrome/>
       <AppHeader/>
@@ -878,7 +867,7 @@ export default function InnoAppDemo() {
             className={`order-3 flex-1 ${isAnalysis ? 'flex' : 'hidden'} md:flex`}
           />
           <Branches
-            granVia={granVia}
+            leaderValue={leaderValue}
             sending={capturePhase === 'pos' || capturePhase === 'cloud'}
             highlight={isAssistant && t >= timeline.highlight}
             focused={isCapture || isAssistant}
@@ -907,7 +896,7 @@ export default function InnoAppDemo() {
       </div>
 
       <DemoControls
-        message={getMessage(step.id, t)}
+        message={getMessage(demo, step.id, t)}
         stepIndex={stepIndex}
         elapsed={elapsed}
         paused={userPaused}
@@ -915,5 +904,6 @@ export default function InnoAppDemo() {
         onTogglePause={() => setUserPaused(paused => !paused)}
       />
     </div>
+    </DemoCtx.Provider>
   )
 }

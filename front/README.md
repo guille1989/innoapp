@@ -27,4 +27,4 @@ npm run lint
 
 ## Fuentes
 
-Outfit y JetBrains Mono se sirven desde el propio proyecto mediante `@fontsource-variable` (se importan en `src/main.tsx`), sin peticiones a Google Fonts.
+Poppins y JetBrains Mono se sirven desde el propio proyecto mediante `@fontsource` (se importan en `src/main.tsx`), sin peticiones a Google Fonts.
