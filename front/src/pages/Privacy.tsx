@@ -32,7 +32,7 @@ export default function Privacy({ c }: { c: Content }) {
           </div>
         </article>
       </main>
-      <Footer c={c}/>
+      <Footer c={c} page="privacy"/>
     </div>
   )
 }

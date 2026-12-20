@@ -20,10 +20,12 @@ const subscribe = (callback: () => void) => {
 
 export const usePath = () => useSyncExternalStore(subscribe, () => window.location.pathname)
 
-// País por zona horaria: Europe/* → España; cualquier otra → Colombia
+// País por zona horaria: Europe/*, Canarias y Ceuta/Melilla → España; cualquier otra → Colombia
+const SPAIN_ZONES = ['Atlantic/Canary', 'Africa/Ceuta']
 export const detectCountry = (): Country => {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone.startsWith('Europe/') ? 'es' : 'co'
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    return zone.startsWith('Europe/') || SPAIN_ZONES.includes(zone) ? 'es' : 'co'
   } catch {
     return 'co'
   }

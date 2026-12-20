@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { APP_URL } from '../content/shared'
 import type { Content } from '../content/types'
@@ -17,6 +17,8 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const contact = contactUrl(c)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40)
@@ -26,6 +28,19 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
   }, [])
 
   const close = () => setMenuOpen(false)
+
+  // Menú móvil: el foco entra al panel al abrir; Escape lo cierra y devuelve el foco al botón
+  useEffect(() => {
+    if (!menuOpen) return
+    panelRef.current?.querySelector<HTMLElement>('a')?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      buttonRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   return (
     <header
@@ -59,6 +74,7 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
         <div className="lg:hidden flex items-center gap-3">
           <CountrySwitch country={c.country} page={page}/>
           <button
+            ref={buttonRef}
             type="button"
             className="text-muted hover:text-white p-2 -mr-2"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -76,7 +92,7 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-navigation" className="lg:hidden px-6 pb-6 pt-4 flex flex-col gap-4">
+        <div id="mobile-navigation" ref={panelRef} className="lg:hidden px-6 pb-6 pt-4 flex flex-col gap-4">
           {c.nav.links.map(item => (
             <a key={item.label} href={sectionHref(c, page, item.href)} className="text-white font-medium text-[16px]" onClick={close}>{item.label}</a>
           ))}
@@ -90,7 +106,7 @@ export function Nav({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
   )
 }
 
-export function Footer({ c }: { c: Content }) {
+export function Footer({ c, page }: { c: Content; page: 'landing' | 'privacy' }) {
   const privacyHref = `/${c.country}/privacidad`
   const columns = [
     ...c.footer.columns,
@@ -118,7 +134,7 @@ export function Footer({ c }: { c: Content }) {
                     {link.href.startsWith('/') ? (
                       <Link href={link.href} className="text-[13px] text-muted hover:text-white transition-colors">{link.label}</Link>
                     ) : (
-                      <a href={link.href} className="text-[13px] text-muted hover:text-white transition-colors">{link.label}</a>
+                      <a href={sectionHref(c, page, link.href)} className="text-[13px] text-muted hover:text-white transition-colors">{link.label}</a>
                     )}
                   </li>
                 ))}

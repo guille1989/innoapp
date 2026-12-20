@@ -136,7 +136,7 @@ const co: Content = {
     title: 'Elige cuántos indicadores necesitas.',
     sub: 'Cotiza el plan que encaja con tu negocio. Te respondemos por WhatsApp.',
     whoLabel: 'Para quién',
-    items: getPlans('celular'),
+    items: getPlans({ phone: 'celular', creditNotes: 'Notas crédito descontadas', who: 'Negocios con varias sedes o vendedores.', peak: 'Horas punta por sede' }),
   },
   finalCta: {
     eyebrow: 'Hablemos',
@@ -237,7 +237,7 @@ const co: Content = {
     metricsLabels: { sales: 'Ventas de hoy', units: 'Facturas procesadas', average: 'Ticket promedio' },
     metricsShort: { sales: 'Ventas hoy', units: 'Facturas', average: 'Ticket prom.' },
     activityTitle: 'Actividad reciente',
-    activitySubtitle: 'Facturas en tiempo real',
+    activitySubtitle: 'Últimas facturas',
     itemsLabel: 'productos',
     receivingMessage: 'Recibiendo factura del POS de El Poblado…',
     capturedMessage: 'Factura capturada automáticamente',

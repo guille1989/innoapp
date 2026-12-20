@@ -352,7 +352,7 @@ function Landing({ c }: { c: Content }) {
         <Plans c={c}/>
         <FinalCTA c={c}/>
       </main>
-      <Footer c={c}/>
+      <Footer c={c} page="landing"/>
     </div>
   )
 }
@@ -364,7 +364,21 @@ export default function App() {
   const redirectTo = route.kind === 'redirect' ? route.to : null
 
   useEffect(() => {
-    if (redirectTo) navigate(redirectTo, { replace: true })
+    if (!redirectTo) return
+    // Ruta desconocida: no indexar antes de redirigir (la raíz "/" sí es válida)
+    if (path !== '/') {
+      const robots = document.createElement('meta')
+      robots.name = 'robots'
+      robots.content = 'noindex'
+      robots.dataset.unknownRoute = 'true'
+      document.head.appendChild(robots)
+    }
+    navigate(redirectTo, { replace: true })
+  }, [redirectTo, path])
+
+  // Ruta válida: quitar el noindex que dejó una ruta desconocida previa
+  useEffect(() => {
+    if (!redirectTo) document.head.querySelector('meta[data-unknown-route]')?.remove()
   }, [redirectTo])
 
   // Tras cambiar de ruta: ir a la sección del hash o al inicio

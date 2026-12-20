@@ -2,8 +2,6 @@ import { contents } from '../content'
 import type { Country } from '../content/types'
 import { navigate } from '../lib/router'
 
-const SECTION_IDS = ['inicio', 'plataforma', 'datos', 'como-funciona', 'integraciones', 'casos-de-uso', 'planes', 'cta']
-
 // Banderas en SVG: los emojis de bandera no se ven en Windows
 function Flag({ country }: { country: Country }) {
   return (
@@ -27,9 +25,9 @@ function Flag({ country }: { country: Country }) {
 // Sección visible al cambiar de país: la última cuyo inicio ya pasó la cabecera
 const currentSection = () => {
   let current = ''
-  for (const id of SECTION_IDS) {
-    const el = document.getElementById(id)
-    if (el && el.getBoundingClientRect().top <= 120) current = id
+  // section[id] en orden de documento: la última cuyo inicio ya pasó la cabecera
+  for (const el of document.querySelectorAll<HTMLElement>('section[id]')) {
+    if (el.getBoundingClientRect().top <= 120) current = el.id
   }
   return current
 }

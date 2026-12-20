@@ -99,7 +99,7 @@ const es: Content = {
   },
   integrations: {
     title: 'Funciona con lo que ya usas',
-    items: ['Cualquier TPV que imprima tickets en Windows', 'PDF de facturas', 'Loggro'],
+    items: ['Cualquier TPV que imprima tickets en Windows', 'PDF de facturas'],
   },
   useCases: {
     eyebrow: 'Casos de uso',
@@ -133,7 +133,7 @@ const es: Content = {
     title: 'Elige cuántos indicadores necesitas.',
     sub: 'Cotiza el plan que encaja con tu negocio. Te respondemos por WhatsApp.',
     whoLabel: 'Para quién',
-    items: getPlans('móvil'),
+    items: getPlans({ phone: 'móvil', creditNotes: 'Abonos y devoluciones descontados', who: 'Negocios con varios locales o vendedores.', peak: 'Horas punta por local' }),
   },
   finalCta: {
     eyebrow: 'Hablemos',
@@ -234,7 +234,7 @@ const es: Content = {
     metricsLabels: { sales: 'Ventas de hoy', units: 'Tickets procesados', average: 'Ticket medio' },
     metricsShort: { sales: 'Ventas hoy', units: 'Tickets', average: 'Ticket medio' },
     activityTitle: 'Actividad reciente',
-    activitySubtitle: 'Tickets en tiempo real',
+    activitySubtitle: 'Últimos tickets',
     itemsLabel: 'artículos',
     receivingMessage: 'Recibiendo ticket de TPV Gran Vía…',
     capturedMessage: 'Ticket capturado automáticamente',

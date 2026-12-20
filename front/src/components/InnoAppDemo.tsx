@@ -239,7 +239,7 @@ function AppHeader() {
             <span className="absolute inset-0 rounded-full bg-[#30d158] animate-ping opacity-60"/>
             <span className="relative w-1.5 h-1.5 rounded-full bg-[#30d158]"/>
           </span>
-          En directo
+          Al día
         </span>
       </div>
     </div>
@@ -433,7 +433,7 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
   const leader = Math.max(...data.map(branch => branch.value))
 
   return (
-    <div className={`grid-cols-3 gap-2 md:gap-3 ${className}`}>
+    <div className={`grid-cols-3 gap-1.5 min-[360px]:gap-2 md:gap-3 ${className}`}>
       {data.map(branch => {
         const isGranVia = branch.name === branches[0].name
         const status = statusStyles[isGranVia && sending ? 'sending' : branch.status]
@@ -442,7 +442,7 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
         return (
           <div
             key={branch.name}
-            className={`relative min-w-0 rounded-xl border p-2.5 md:p-3 transition-[opacity,border-color,background-color,box-shadow] duration-500 ${
+            className={`relative min-w-0 rounded-xl border p-1.5 min-[360px]:p-2.5 md:p-3 transition-[opacity,border-color,background-color,box-shadow] duration-500 ${
               isTop
                 ? 'border-brand-primary/50 bg-brand-primary/[0.08] shadow-[0_0_0_3px_rgba(140,244,238,0.06),0_18px_40px_-18px_rgba(140,244,238,0.5)]'
                 : highlight
@@ -468,7 +468,7 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
               </span>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between gap-1.5">
-              <span className="font-display font-700 text-[14px] md:text-[17px] text-white tabular-nums whitespace-nowrap">{money(branch.value)}</span>
+              <span className="font-display font-700 text-[clamp(10px,3.1vw,13px)] sm:text-[14px] md:text-[17px] text-white tabular-nums whitespace-nowrap">{money(branch.value)}</span>
               <span className={`hidden lg:inline font-mono-data text-[10px] ${delta >= 0 ? 'text-[#30d158]' : 'text-[#ff375f]'}`}>
                 {formatPercent(delta, 0)}
               </span>

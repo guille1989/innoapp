@@ -39,8 +39,31 @@ function routeHtmlPlugin(siteUrl: string): Plugin {
         { content: es, path: '/es/privacidad', title: `${es.privacy.title} | InnoApp` },
         { content: co, path: '/co/privacidad', title: `${co.privacy.title} | InnoApp` },
       ]
+      // 404 real (Vercel la sirve con estado 404 para rutas sin archivo): sin JS, noindex, enlaces a los dos países
+      writeFileSync(
+        join(outDir, '404.html'),
+        `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Página no encontrada | InnoApp</title>
+    <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1420;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#7dd3c0;font-weight:600;margin:0 12px}</style>
+  </head>
+  <body>
+    <main>
+      <h1>Página no encontrada</h1>
+      <p>Elige tu país para ir a InnoApp.</p>
+      <p><a href="/es">España</a><a href="/co">Colombia</a></p>
+    </main>
+  </body>
+</html>
+`,
+      )
       for (const { content, path, title } of pages) {
         const url = `${siteUrl}${path}`
+        const suffix = path.endsWith('/privacidad') ? '/privacidad' : ''
         const description = escapeAttr(content.seo.description)
         const html = base
           .replace('<html lang="es-ES">', `<html lang="${content.htmlLang}">`)
@@ -50,6 +73,8 @@ function routeHtmlPlugin(siteUrl: string): Plugin {
           .replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${content.ogLocale}"`)
           .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${escapeAttr(title)}"`)
           .replace(/(<meta\s+property="og:description"\s+content=")[^"]*"/, `$1${description}"`)
+          .replace(/(<link rel="alternate" hreflang="es-ES" href=")[^"]*"/, `$1${siteUrl}/es${suffix}"`)
+          .replace(/(<link rel="alternate" hreflang="es-CO" href=")[^"]*"/, `$1${siteUrl}/co${suffix}"`)
           .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)
         const dir = join(outDir, ...path.split('/').filter(Boolean))
         mkdirSync(dir, { recursive: true })

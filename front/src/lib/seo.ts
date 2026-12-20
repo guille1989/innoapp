@@ -20,5 +20,8 @@ export function useSeo(c: Content, path: string, title = c.seo.title) {
     setMeta('meta[property="og:title"]', 'content', title)
     setMeta('meta[property="og:description"]', 'content', c.seo.description)
     setMeta('meta[property="og:locale"]', 'content', c.ogLocale)
+    const suffix = path.endsWith('/privacidad') ? '/privacidad' : ''
+    setMeta('link[rel="alternate"][hreflang="es-ES"]', 'href', `${SITE_URL}/es${suffix}`)
+    setMeta('link[rel="alternate"][hreflang="es-CO"]', 'href', `${SITE_URL}/co${suffix}`)
   }, [c, path, title])
 }

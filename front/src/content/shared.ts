@@ -19,11 +19,18 @@ export const securityFeature = {
 }
 
 // Planes sin precios: se diferencian por la cantidad de indicadores
-export const getPlans = (phone: 'celular' | 'móvil'): Plan[] => [
+export interface PlanVocab {
+  phone: string
+  creditNotes: string
+  who: string
+  peak: string
+}
+
+export const getPlans = ({ phone, creditNotes, who, peak }: PlanVocab): Plan[] => [
   {
     name: 'Esencial',
     indicators: '10 indicadores',
-    forWho: 'Un local que quiere ver sus ventas al día.',
+    forWho: 'Un solo punto de venta que quiere ver sus ventas al día.',
     includes: [
       'Captura automática (tickets o facturas)',
       `Panel en el ${phone}`,
@@ -38,13 +45,13 @@ export const getPlans = (phone: 'celular' | 'móvil'): Plan[] => [
   {
     name: 'Crecimiento',
     indicators: '15 indicadores',
-    forWho: 'Negocios con varias sedes o vendedores.',
+    forWho: who,
     includes: [
       'Todo lo de Esencial',
       'Ventas por sucursal y ranking',
       'Ventas por vendedor y por cliente',
-      'Notas crédito descontadas',
-      'Horas punta por sede',
+      creditNotes,
+      peak,
       'Asistente Innova: pregunta en español',
       'Reportes en PDF y CSV',
     ],

@@ -4,5 +4,10 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/es", "destination": "/es/index.html" },
+    { "source": "/co", "destination": "/co/index.html" },
+    { "source": "/es/privacidad", "destination": "/es/privacidad/index.html" },
+    { "source": "/co/privacidad", "destination": "/co/privacidad/index.html" }
+  ]
 }
