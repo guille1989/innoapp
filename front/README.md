@@ -13,7 +13,7 @@ npm run lint
 
 ## Estructura
 
-- `src/App.tsx`: todas las secciones de la landing (menú, hero, precios, pie…).
+- `src/App.tsx`: todas las secciones de la landing (menú, hero, problema, pilares, fuentes, Innova, casos, confianza, planes, pie…).
 - `src/components/InnoAppDemo.tsx`: demo interactiva del producto que aparece en el hero. Es autónoma y usa solo datos ficticios.
 - `src/index.css`: estilos globales y animaciones (las de la demo llevan el prefijo `demo-`).
 - `public/`: lo que se publica tal cual: favicon, iconos, `og-image.png` y el logo del menú.

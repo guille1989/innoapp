@@ -4,37 +4,34 @@ export const WA_PHONE = '34627981146'
 export const APP_URL = 'https://app.theinnoapp.com'
 export const SITE_URL = 'https://www.theinnoapp.com'
 
-// Afirmaciones verificables, sin cifras (ticker y franja de datos)
-export const claims = [
-  'Sin cambiar tu sistema de ventas',
-  'Instalación en una visita',
-  'Ves tus ventas el mismo día',
-  'Pregunta en español, responde con tus datos',
-]
-
-export const securityFeature = {
-  tag: 'Seguridad',
-  title: 'Tus datos, solo tuyos',
-  body: 'Tus datos en la nube de AWS, cifrados y separados por negocio. Solo tú y quien autorices ven tu información.',
+export const trust = {
+  title: 'Tus datos son tuyos',
+  body: 'Separados de los de cualquier otro negocio, cifrados y alojados en AWS. Solo tú y quien autorices los ven.',
 }
 
-// Planes sin precios: se diferencian por la cantidad de indicadores
+// Planes sin precios: se diferencian por el tamaño del negocio
 export interface PlanVocab {
   phone: string
+  one: string
+  many: string
+  custom: string
+  site: string
+  sites: string
+  oneSite: string
+  manySites: string
+  average: string
   creditNotes: string
-  who: string
-  peak: string
 }
 
-export const getPlans = ({ phone, creditNotes, who, peak }: PlanVocab): Plan[] => [
+export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manySites, average, creditNotes }: PlanVocab): Plan[] => [
   {
-    name: 'Esencial',
-    indicators: '10 indicadores',
-    forWho: 'Un solo punto de venta que quiere ver sus ventas al día.',
+    name: one,
+    forWho: `Un negocio con ${oneSite} que quiere tener sus datos en orden.`,
     includes: [
-      'Captura automática (tickets o facturas)',
+      'Lectura automática de tus tickets y facturas',
+      'Todos tus datos en un solo lugar',
       `Panel en el ${phone}`,
-      'Ventas, número de ventas y ticket medio',
+      `Ventas, número de ventas y ${average}`,
       'Ventas por hora, por día de la semana y por medio de pago',
       'Productos más vendidos',
       'Comparativa con ayer y con la semana anterior',
@@ -43,31 +40,28 @@ export const getPlans = ({ phone, creditNotes, who, peak }: PlanVocab): Plan[] =
     cta: 'Cotiza tu plan',
   },
   {
-    name: 'Crecimiento',
-    indicators: '15 indicadores',
-    forWho: who,
+    name: many,
+    forWho: `Negocios con ${manySites} o vendedores.`,
     includes: [
-      'Todo lo de Esencial',
-      'Ventas por sucursal y ranking',
+      `Todo lo del plan ${one}`,
+      `Comparación y ranking entre ${sites}`,
       'Ventas por vendedor y por cliente',
       creditNotes,
-      peak,
-      'Asistente Innova: pregunta en español',
+      `Horas punta por ${site}`,
+      'Asistente Innova: pregúntale a tus datos',
       'Reportes en PDF y CSV',
     ],
     cta: 'Cotiza tu plan',
     highlight: true,
   },
   {
-    name: 'Empresa',
-    indicators: '20+ indicadores',
-    forWho: 'Cadenas, distribuidoras y necesidades a medida.',
+    name: custom,
+    forWho: 'Cadenas, distribuidoras y negocios con necesidades propias.',
     includes: [
-      'Todo lo de Crecimiento',
-      'Avisos proactivos de Innova',
-      'Vistas por usuario: cada persona ve sus indicadores',
-      'Indicadores a medida',
-      'Acompañamiento en la instalación',
+      `Todo lo del plan ${many}`,
+      'Fuentes de datos a la medida, que evaluamos contigo',
+      'Indicadores a la medida',
+      'Acompañamiento a la medida',
     ],
     cta: 'Habla con nosotros',
   },

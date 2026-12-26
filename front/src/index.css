@@ -54,11 +54,6 @@ body {
   50%       { opacity: 0.3; }
 }
 
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 @keyframes shimmer {
   0%   { background-position: -200% center; }
   100% { background-position: 200% center; }
@@ -71,8 +66,6 @@ body {
 .animate-fade-up-delay-2 { animation-delay: 0.24s; }
 .animate-fade-up-delay-3 { animation-delay: 0.36s; }
 .animate-fade-up-delay-4 { animation-delay: 0.48s; }
-
-.ticker-track { animation: ticker 28s linear infinite; }
 
 .shimmer-text {
   background: linear-gradient(
@@ -142,7 +135,7 @@ body {
 
 @keyframes demo-ticket-in {
   from { max-height: 0; opacity: 0; transform: translateY(-8px); }
-  to   { max-height: 72px; opacity: 1; transform: translateY(0); }
+  to   { max-height: 140px; opacity: 1; transform: translateY(0); }
 }
 
 @keyframes demo-shimmer {
@@ -203,12 +196,6 @@ a {
 :where(a, button):focus-visible {
   outline: 2px solid #8cf4ee;
   outline-offset: 3px;
-}
-
-@media (max-width: 639px) {
-  .ticker-track {
-    animation-duration: 22s;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

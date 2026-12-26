@@ -7,7 +7,7 @@ import type { Content } from './content/types'
 import Privacy from './pages/Privacy'
 import { navigate, resolveRoute, usePath } from './lib/router'
 import { useSeo } from './lib/seo'
-import { contactUrl, planUrl } from './lib/whatsapp'
+import { contactUrl, planUrl, sourceUrl } from './lib/whatsapp'
 
 const arrow = (
   <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 16 16" aria-hidden="true">
@@ -18,23 +18,6 @@ const arrow = (
 function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`font-mono-data text-[12px] text-brand-primary uppercase tracking-[0.15em] mb-4 ${className}`}>{children}</div>
-  )
-}
-
-// ── Ticker ─────────────────────────────────────────────────────────────────
-function Ticker({ c }: { c: Content }) {
-  const items = [...c.claims, ...c.claims]
-  return (
-    <div className="overflow-hidden border-y border-white/[0.06] py-3.5 bg-ground-2">
-      <div className="ticker-track flex gap-12 w-max">
-        {items.map((item, i) => (
-          <span key={i} aria-hidden={i >= c.claims.length || undefined} className="flex items-center gap-3 whitespace-nowrap text-[13px] font-mono-data text-muted">
-            <span className="w-1 h-1 rounded-full bg-brand-primary inline-block" style={{ animation: 'pulse-dot 2s ease infinite', animationDelay: `${i * 0.2}s` }}/>
-            {item}
-          </span>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -56,10 +39,9 @@ function Hero({ c }: { c: Content }) {
           </span>
         </div>
 
-        <h1 className="animate-fade-up animate-fade-up-delay-1 font-700 text-[clamp(36px,7vw,80px)] leading-[1.05] tracking-[-0.03em] text-white mb-8">
-          {c.hero.titleA}<br/>
-          <span className="shimmer-text">{c.hero.titleB}</span><br/>
-          {c.hero.titleC}
+        <h1 className="animate-fade-up animate-fade-up-delay-1 font-700 text-[clamp(32px,6vw,64px)] leading-[1.1] tracking-[-0.03em] text-white mb-8">
+          {c.hero.titleA}{' '}<br/>
+          <span className="shimmer-text">{c.hero.titleB}</span>
         </h1>
 
         <p className="animate-fade-up animate-fade-up-delay-2 text-[clamp(16px,2vw,19px)] text-muted leading-relaxed max-w-2xl mx-auto mb-12 font-light">
@@ -93,72 +75,61 @@ function Hero({ c }: { c: Content }) {
   )
 }
 
-// ── Franja de afirmaciones (sin cifras) ────────────────────────────────────
-function Claims({ c }: { c: Content }) {
+// Encabezado centrado que comparten las secciones
+function SectionHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
-    <section id="datos" className="scroll-mt-16 border-y border-white/[0.06] bg-ground-2 py-16 px-6">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-white/[0.06]">
-        {c.claims.map(claim => (
-          <div key={claim} className="text-center md:px-8">
-            <div className="mx-auto mb-4 w-8 h-0.5 rounded bg-brand-secondary"/>
-            <div className="font-600 text-[17px] text-white leading-snug">{claim}</div>
-          </div>
-        ))}
+    <div className="text-center mb-14">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="font-700 text-[clamp(28px,4.4vw,46px)] leading-tight tracking-tight text-white">{title}</h2>
+      {sub && <p className="mt-5 text-[16px] text-muted leading-relaxed max-w-xl mx-auto">{sub}</p>}
+    </div>
+  )
+}
+
+// ── Problema ───────────────────────────────────────────────────────────────
+function Problem({ c }: { c: Content }) {
+  return (
+    <section id="problema" className="scroll-mt-16 py-20 px-6 bg-ground-2 border-y border-white/[0.06]">
+      <div className="max-w-3xl mx-auto text-center">
+        <Eyebrow>{c.problem.eyebrow}</Eyebrow>
+        <h2 className="font-700 text-[clamp(26px,3.8vw,40px)] leading-tight tracking-tight text-white mb-5">{c.problem.title}</h2>
+        <p className="text-[clamp(17px,2.2vw,21px)] text-muted leading-relaxed font-light">{c.problem.body}</p>
       </div>
     </section>
   )
 }
 
-// ── Features ───────────────────────────────────────────────────────────────
-const featureIcons = [
+// ── Pilares ────────────────────────────────────────────────────────────────
+const pillarIcons = [
   <svg key="capture" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
     <rect x="2" y="2" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.2" stroke="#8cf4ee" strokeWidth="1.2"/>
     <rect x="12" y="2" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.1" stroke="#8cf4ee" strokeWidth="1.2"/>
     <rect x="2" y="12" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.1" stroke="#8cf4ee" strokeWidth="1.2"/>
     <rect x="12" y="12" width="8" height="8" rx="2" fill="#8cf4ee" fillOpacity="0.05" stroke="#8cf4ee" strokeWidth="1.2"/>
   </svg>,
-  <svg key="panel" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-    <path d="M3 15 L7 9 L11 12 L15 5 L19 8" stroke="#59b2b0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    <circle cx="19" cy="8" r="2" fill="#59b2b0"/>
-  </svg>,
   <svg key="branches" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
     <path d="M11 3v2M11 17v2M3 11h2M17 11h2" stroke="#c5efec" strokeWidth="1.5" strokeLinecap="round"/>
     <circle cx="11" cy="11" r="4" stroke="#c5efec" strokeWidth="1.2"/>
     <circle cx="11" cy="11" r="1.5" fill="#c5efec"/>
   </svg>,
-  <svg key="security" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-    <rect x="3" y="6" width="16" height="11" rx="2" stroke="#8cf4ee" strokeWidth="1.2"/>
-    <path d="M7 6V5a4 4 0 0 1 8 0v1" stroke="#8cf4ee" strokeWidth="1.2" strokeLinecap="round"/>
-    <circle cx="11" cy="11.5" r="1.5" fill="#8cf4ee"/>
-  </svg>,
-  <svg key="assistant" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-    <path d="M4 11h14M4 7h10M4 15h7" stroke="#59b2b0" strokeWidth="1.5" strokeLinecap="round"/>
-  </svg>,
-  <svg key="products" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-    <path d="M11 3 L20 8 V14 L11 19 L2 14 V8 Z" stroke="#c5efec" strokeWidth="1.2"/>
-    <path d="M11 3 V19M2 8 L11 13 L20 8" stroke="#c5efec" strokeWidth="1.2" strokeOpacity="0.4"/>
+  <svg key="panel" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <path d="M3 15 L7 9 L11 12 L15 5 L19 8" stroke="#59b2b0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="19" cy="8" r="2" fill="#59b2b0"/>
   </svg>,
 ]
 
-function Features({ c }: { c: Content }) {
+function Pillars({ c }: { c: Content }) {
   return (
     <section id="plataforma" className="scroll-mt-16 py-28 px-6 section-gradient-left">
       <div className="max-w-5xl mx-auto">
-        <div className="mb-16 max-w-2xl">
-          <Eyebrow>{c.featuresIntro.eyebrow}</Eyebrow>
-          <h2 className="font-700 text-[clamp(28px,4.4vw,48px)] leading-[1.1] tracking-tight text-white mb-5">{c.featuresIntro.title}</h2>
-          <p className="text-[17px] text-muted leading-relaxed">{c.featuresIntro.sub}</p>
-        </div>
+        <SectionHeader {...c.pillarsIntro}/>
 
         <div className="grid md:grid-cols-3 gap-px bg-white/[0.05] rounded-2xl overflow-hidden">
-          {c.features.map((f, i) => (
-            <div key={f.tag} className="data-card p-7 flex flex-col gap-4 group cursor-default">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-white/[0.04] group-hover:bg-white/[0.07] transition-colors">{featureIcons[i]}</div>
-                <span className="font-mono-data text-[11px] text-muted uppercase tracking-wider">{f.tag}</span>
-              </div>
-              <h3 className="font-600 text-[18px] text-white leading-snug">{f.title}</h3>
-              <p className="text-[14px] text-muted leading-relaxed flex-1">{f.body}</p>
+          {c.pillars.map((p, i) => (
+            <div key={p.title} className="data-card p-7 flex flex-col gap-4 group">
+              <div className="self-start p-2 rounded-lg bg-white/[0.04] group-hover:bg-white/[0.07] transition-colors">{pillarIcons[i]}</div>
+              <h3 className="font-600 text-[19px] text-white leading-snug">{p.title}</h3>
+              <p className="text-[14px] text-muted leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>
@@ -195,6 +166,53 @@ function HowItWorks({ c }: { c: Content }) {
   )
 }
 
+// ── Fuentes ────────────────────────────────────────────────────────────────
+function Sources({ c }: { c: Content }) {
+  const { sources } = c
+  return (
+    <section id="fuentes" className="scroll-mt-16 py-28 px-6">
+      <div className="max-w-5xl mx-auto text-center">
+        <SectionHeader eyebrow={sources.eyebrow} title={sources.title}/>
+        <div className="grid md:grid-cols-3 gap-4">
+          {sources.items.map(item => (
+            <div key={item.title} className="data-card rounded-2xl p-6">
+              <h3 className="font-600 text-[17px] text-white mb-2">{item.title}</h3>
+              <p className="text-[14px] text-muted leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </div>
+        <a href={sourceUrl(c)} target="_blank" rel="noreferrer" className="inline-block mt-8 py-1 text-[15px] font-medium text-brand-primary underline underline-offset-4 hover:text-white transition-colors">
+          {sources.other}
+        </a>
+      </div>
+    </section>
+  )
+}
+
+// ── Innova (ejemplo ilustrativo) ───────────────────────────────────────────
+function Innova({ c }: { c: Content }) {
+  const { innova } = c
+  return (
+    <section id="innova" className="scroll-mt-16 py-28 px-6 bg-ground-2 section-gradient-left">
+      <div className="max-w-2xl mx-auto">
+        <SectionHeader eyebrow={innova.eyebrow} title={innova.title} sub={innova.sub}/>
+        <figure className="data-card rounded-2xl p-5 sm:p-7 flex flex-col gap-4">
+          <span className="self-start rounded-full border border-dashed border-brand-light/40 px-2.5 py-0.5 font-mono-data text-[10px] uppercase tracking-wider text-brand-light">
+            {innova.badge}
+          </span>
+          <p className="self-end max-w-[90%] rounded-2xl rounded-br-md border border-brand-primary/20 bg-brand-primary/[0.14] px-4 py-2.5 text-[15px] text-white">
+            {innova.question}
+          </p>
+          <p className="self-start max-w-[90%] rounded-2xl rounded-bl-md border border-white/[0.08] bg-white/[0.05] px-4 py-3 text-[15px] leading-relaxed text-white/85">
+            {innova.answer}
+          </p>
+          <figcaption className="text-[13px] text-muted">{innova.footnote}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
 // ── Casos de uso (ejemplos ilustrativos, no clientes) ──────────────────────
 function UseCases({ c }: { c: Content }) {
   const { useCases } = c
@@ -216,8 +234,8 @@ function UseCases({ c }: { c: Content }) {
                 </span>
               </div>
               {([
-                [useCases.labels.situation, item.situation],
-                [useCases.labels.sees, item.sees],
+                [useCases.labels.scattered, item.scattered],
+                [useCases.labels.together, item.together],
                 [useCases.labels.decision, item.decision],
               ] as const).map(([label, text]) => (
                 <div key={label}>
@@ -234,19 +252,21 @@ function UseCases({ c }: { c: Content }) {
   )
 }
 
-// ── Integraciones ──────────────────────────────────────────────────────────
-function Integrations({ c }: { c: Content }) {
+// ── Confianza ──────────────────────────────────────────────────────────────
+function Trust({ c }: { c: Content }) {
   return (
-    <section id="integraciones" className="scroll-mt-16 py-20 px-6 bg-ground-2 border-y border-white/[0.06]">
-      <div className="max-w-5xl mx-auto text-center">
-        <p className="font-mono-data text-[12px] text-muted uppercase tracking-widest mb-10">{c.integrations.title}</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          {c.integrations.items.map(name => (
-            <div key={name} className="data-card rounded-full px-5 py-2.5 text-[13px] font-medium text-white/80 cursor-default">
-              {name}
-            </div>
-          ))}
+    <section id="confianza" className="scroll-mt-16 py-20 px-6 bg-ground-2 border-y border-white/[0.06]">
+      <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
+        <div className="mb-5 p-3 rounded-xl bg-white/[0.04]">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="16" height="11" rx="2" stroke="#8cf4ee" strokeWidth="1.2"/>
+            <path d="M7 6V5a4 4 0 0 1 8 0v1" stroke="#8cf4ee" strokeWidth="1.2" strokeLinecap="round"/>
+            <circle cx="11" cy="11.5" r="1.5" fill="#8cf4ee"/>
+          </svg>
         </div>
+        <Eyebrow>{c.trust.eyebrow}</Eyebrow>
+        <h2 className="font-700 text-[clamp(26px,3.8vw,40px)] leading-tight tracking-tight text-white mb-5">{c.trust.title}</h2>
+        <p className="text-[17px] text-muted leading-relaxed">{c.trust.body}</p>
       </div>
     </section>
   )
@@ -272,8 +292,7 @@ function Plans({ c }: { c: Content }) {
               }`}
             >
               <div>
-                <div className="font-mono-data text-[12px] uppercase tracking-wider mb-2 text-brand-primary">{p.name}</div>
-                <div className="font-700 text-[28px] leading-tight text-white">{p.indicators}</div>
+                <h3 className="font-700 text-[28px] leading-tight text-white">{p.name}</h3>
                 <p className="text-[13px] mt-3 leading-relaxed text-muted">
                   <span className="text-white/80 font-medium">{c.plans.whoLabel}: </span>{p.forWho}
                 </p>
@@ -292,7 +311,7 @@ function Plans({ c }: { c: Content }) {
               </ul>
 
               <a
-                href={planUrl(c, p.name, p.indicators)}
+                href={planUrl(c, p.name)}
                 target="_blank"
                 rel="noreferrer"
                 className={`w-full py-3 rounded-full text-[14px] text-center ${
@@ -317,7 +336,7 @@ function FinalCTA({ c }: { c: Content }) {
       <div className="relative max-w-3xl mx-auto text-center">
         <Eyebrow className="mb-6">{c.finalCta.eyebrow}</Eyebrow>
         <h2 className="font-700 text-[clamp(32px,5.6vw,60px)] leading-[1.08] tracking-tight text-white mb-6">
-          {c.finalCta.titleA}<br/>
+          {c.finalCta.titleA}{' '}<br/>
           <span className="shimmer-text">{c.finalCta.titleB}</span>
         </h2>
         <p className="text-[18px] text-muted leading-relaxed mb-10 max-w-xl mx-auto">{c.finalCta.sub}</p>
@@ -343,12 +362,13 @@ function Landing({ c }: { c: Content }) {
       <Nav c={c} page="landing"/>
       <main>
         <Hero c={c}/>
-        <Ticker c={c}/>
-        <Claims c={c}/>
-        <Features c={c}/>
+        <Problem c={c}/>
+        <Pillars c={c}/>
         <HowItWorks c={c}/>
-        <Integrations c={c}/>
+        <Sources c={c}/>
+        <Innova c={c}/>
         <UseCases c={c}/>
+        <Trust c={c}/>
         <Plans c={c}/>
         <FinalCTA c={c}/>
       </main>

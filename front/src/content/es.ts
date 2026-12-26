@@ -1,4 +1,4 @@
-import { claims, getPlans, securityFeature } from './shared'
+import { getPlans, trust } from './shared'
 import type { Content } from './types'
 
 const NBSP = String.fromCharCode(160)
@@ -18,148 +18,156 @@ const es: Content = {
   ogLocale: 'es_ES',
   name: 'España',
   seo: {
-    title: 'InnoApp | Analítica de ventas para negocios con TPV',
+    title: 'InnoApp | Especialistas en integración de datos',
     description:
-      'InnoApp captura lo que imprime tu TPV y lo convierte en un panel de ventas y un asistente con IA para decidir mejor cada día. Pide una demo por WhatsApp.',
+      'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio. Consúltalos desde el móvil. Pide una demo por WhatsApp.',
   },
   whatsappCountry: 'Hola, escribo desde España.',
   nav: {
     links: [
       { label: 'Plataforma', href: '#plataforma' },
-      { label: 'Ventajas', href: '#datos' },
+      { label: 'Innova', href: '#innova' },
       { label: 'Casos de uso', href: '#casos-de-uso' },
       { label: 'Planes', href: '#planes' },
     ],
     enter: 'Entrar',
-    talk: 'Habla con nosotros',
     cta: 'Agenda una demo',
   },
   hero: {
-    badge: 'Analítica de ventas para negocios con TPV',
-    titleA: 'Los datos',
-    titleB: 'son tu ventaja',
-    titleC: 'competitiva.',
-    sub: 'InnoApp captura automáticamente los tickets de tu TPV y los convierte en métricas claras y respuestas con IA. Para hostelería, tiendas y cadenas de cualquier tamaño.',
+    badge: 'Especialistas en integración de datos',
+    titleA: 'Tus datos son tu negocio.',
+    titleB: 'Ordenarlos es lo nuestro.',
+    sub: 'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio, sin teclear nada, listos para decidir.',
     cta: 'Agenda una demo',
     demo: 'Prueba la demo interactiva',
     note: 'Habla con nosotros por WhatsApp · Sin compromiso',
     demoNote: 'Datos ficticios con fines de demostración · Usa los controles para recorrer cada paso.',
   },
-  claims,
-  featuresIntro: {
-    eyebrow: 'Plataforma',
-    title: 'Todo lo que pasa en tus cajas, en un solo panel.',
-    sub: 'Hostelería, tienda o una cadena con varios locales: InnoApp convierte la actividad de tu TPV en información clara para decidir cada día.',
+  problem: {
+    eyebrow: 'El problema',
+    title: 'Tienes los datos. Falta juntarlos.',
+    body: 'Tus datos están repartidos en la caja, en facturas y en archivos. InnoApp los lee, los junta y te dice qué significan.',
   },
-  features: [
-    {
-      tag: 'Captura automática',
-      title: 'Cada ticket, registrado solo',
-      body: 'InnoApp recoge los tickets de tu TPV en cuanto se imprimen. Sin exportar archivos, sin hojas de cálculo y sin teclear nada a mano.',
-    },
-    {
-      tag: 'Panel en el móvil',
-      title: 'Tus ventas, al día',
-      body: 'Ventas, tickets, ticket medio y evolución del día frente a ayer, disponibles desde el móvil o el ordenador.',
-    },
-    {
-      tag: 'Sucursales',
-      title: 'Compara todos tus locales',
-      body: 'Ranking de sucursales y comparativas entre locales, para ver cuál va por debajo de su ritmo habitual. Ideal para cadenas y franquicias.',
-    },
-    securityFeature,
-    {
-      tag: 'Asistente Innova',
-      title: 'Pregunta a tus datos',
-      body: '«¿Qué local vende más hoy?» o «¿Cómo vamos frente a la semana pasada?». Escribe la pregunta y recibe la respuesta con tus cifras, en español.',
-    },
-    {
-      tag: 'Productos',
-      title: 'Qué vendes y cuándo lo vendes',
-      body: 'Productos más vendidos, horas punta y días de la semana para ajustar compras, turnos y promociones con datos reales.',
-    },
+  pillarsIntro: {
+    eyebrow: 'Plataforma',
+    title: 'Tus datos, de principio a fin.',
+    sub: 'Nosotros los juntamos y los ordenamos. Tú los consultas y decides.',
+  },
+  pillars: [
+    { title: 'Leemos', body: 'Recogemos automáticamente los datos que tu negocio ya genera, sin teclear nada ni cambiar tu forma de trabajar.' },
+    { title: 'Centralizamos', body: 'Los datos de todos tus locales, ordenados en un solo lugar.' },
+    { title: 'Gestionas y decides', body: 'Un panel en el móvil y un asistente con IA para consultarlos.' },
   ],
   how: {
     eyebrow: 'Cómo funciona',
-    title: 'Del ticket a la decisión.',
+    title: 'De datos sueltos a decisiones.',
     steps: [
       {
-        title: 'Conecta tu TPV',
-        body: 'InnoApp se instala junto a tu TPV y recoge lo que imprime. Sin cambiar de TPV ni tu forma de trabajar.',
+        title: 'Conectamos tus fuentes',
+        body: 'Conectamos lo que ya usas. No cambias de sistema ni tu forma de trabajar.',
       },
       {
-        title: 'Procesamos cada ticket',
-        body: 'Los tickets se capturan automáticamente y se procesan en la nube: importes, productos, horas y sucursal.',
+        title: 'Centralizamos',
+        body: 'Tus datos llegan solos, se ordenan y quedan en un solo lugar.',
       },
       {
-        title: 'Decide con datos',
-        body: 'Consulta el panel o pregunta al asistente qué está pasando en tu negocio, desde el primer día.',
+        title: 'Consultas desde el móvil',
+        body: 'Mira el panel o pregúntale a Innova qué está pasando en tu negocio.',
       },
     ],
   },
-  integrations: {
-    title: 'Funciona con lo que ya usas',
-    items: ['Cualquier TPV que imprima tickets en Windows', 'PDF de facturas'],
+  sources: {
+    eyebrow: 'Fuentes',
+    title: 'Tu caja, tus facturas, tus archivos: en un solo lugar',
+    items: [
+      { title: 'Tu caja', body: 'Lo que imprime tu caja en cada ticket.' },
+      { title: 'Tus facturas', body: 'Tus facturas en PDF.' },
+      { title: 'Tus archivos', body: 'Los PDF que tu sistema ya genera.' },
+    ],
+    other: '¿Tienes otra fuente? Cuéntanos y lo evaluamos',
+  },
+  innova: {
+    eyebrow: 'Innova',
+    title: 'Pregúntale a tus datos',
+    sub: 'Innova es el asistente con IA de InnoApp. Escribes tu pregunta en español y te responde con tus cifras.',
+    badge: 'Ejemplo',
+    question: '¿Qué local va más flojo hoy?',
+    answer: `Chamberí. Lleva ${money(2272)}, un 4${NBSP}% menos que ayer. Gran Vía va primero con ${money(3240)}, un 18${NBSP}% más.`,
+    footnote: 'Cifras ficticias, las mismas de la demo. Innova está incluido desde el plan Varios locales.',
   },
   useCases: {
     eyebrow: 'Casos de uso',
     title: 'Así lo usan negocios como el tuyo',
     badge: 'Ejemplo',
     footnote: 'Escenarios ilustrativos de cómo funciona InnoApp. No corresponden a clientes concretos.',
-    labels: { situation: 'Situación', sees: 'Lo que ve en InnoApp', decision: 'La decisión' },
+    labels: { scattered: 'Datos repartidos', together: 'Juntos en InnoApp', decision: 'La decisión' },
     items: [
       {
         title: 'Panadería con 4 locales en Madrid',
-        situation: 'Cada mañana necesita saber cómo va cada local sin llamar a los encargados.',
-        sees: 'Qué local va por debajo de su ritmo. Pregunta «¿qué vendí menos esta semana?» y recibe la respuesta con sus cifras.',
+        scattered: 'Cada local guarda lo suyo y hay que llamar a los encargados para saber cómo va el día.',
+        together: 'Los cuatro locales en un mismo lugar. Pregunta «¿qué vendí menos esta semana?» y recibe la respuesta con sus cifras.',
         decision: 'Ajusta la hornada del día siguiente.',
       },
       {
-        title: 'Bar de tapas con 2 TPV',
-        situation: 'Los turnos se organizan por intuición y a veces sobra o falta gente.',
-        sees: 'Las horas punta de cada día de la semana, comparadas entre los dos TPV.',
+        title: 'Bar de tapas con 2 cajas',
+        scattered: 'Lo que pasa en cada turno queda repartido entre las dos cajas.',
+        together: 'Las dos cajas juntas, con las horas punta de cada día de la semana.',
         decision: 'Cuadra los turnos con los picos reales.',
       },
       {
         title: 'Tienda de barrio',
-        situation: 'Quiere saber qué se vende de verdad sin abrir una hoja de cálculo.',
-        sees: 'Los productos estrella y el ticket medio, siempre actualizados.',
+        scattered: 'Lo que sale cada día está en los tickets y las compras se deciden de memoria.',
+        together: 'Los productos más vendidos y el ticket medio, al día en el móvil.',
         decision: 'Decide qué reponer y qué dejar de comprar.',
       },
     ],
   },
+  trust: { eyebrow: 'Confianza', ...trust },
   plans: {
     eyebrow: 'Planes',
-    title: 'Elige cuántos indicadores necesitas.',
-    sub: 'Cotiza el plan que encaja con tu negocio. Te respondemos por WhatsApp.',
+    title: 'Un plan según cómo es tu negocio.',
+    sub: 'Cotiza el que encaja contigo. Te respondemos por WhatsApp.',
     whoLabel: 'Para quién',
-    items: getPlans({ phone: 'móvil', creditNotes: 'Abonos y devoluciones descontados', who: 'Negocios con varios locales o vendedores.', peak: 'Horas punta por local' }),
+    items: getPlans({
+      phone: 'móvil',
+      one: 'Un local',
+      many: 'Varios locales',
+      custom: 'A medida',
+      site: 'local',
+      sites: 'locales',
+      oneSite: 'un solo local',
+      manySites: 'varios locales',
+      average: 'ticket medio',
+      creditNotes: 'Abonos y devoluciones descontados',
+    }),
   },
   finalCta: {
     eyebrow: 'Hablemos',
-    titleA: 'Convierte tus ventas',
+    titleA: 'Convierte tus datos',
     titleB: 'en decisiones.',
     sub: 'Escríbenos por WhatsApp y agendamos una demo.',
     cta: 'Agenda una demo',
     secondary: 'Habla con nosotros por WhatsApp →',
   },
   footer: {
-    blurb: 'Analítica de ventas automática para negocios con TPV.',
+    blurb: 'Especialistas en integración de datos para tu negocio.',
     slogan: 'Simple y eficiente',
     columns: [
       {
         title: 'Producto',
         links: [
           { label: 'Plataforma', href: '#plataforma' },
-          { label: 'Integraciones', href: '#integraciones' },
+          { label: 'Fuentes', href: '#fuentes' },
+          { label: 'Innova', href: '#innova' },
           { label: 'Planes', href: '#planes' },
         ],
       },
       {
         title: 'Empresa',
         links: [
-          { label: 'Casos de uso', href: '#casos-de-uso' },
           { label: 'Cómo funciona', href: '#como-funciona' },
+          { label: 'Casos de uso', href: '#casos-de-uso' },
+          { label: 'Confianza', href: '#confianza' },
           { label: 'Contacto', href: '#cta' },
         ],
       },
@@ -227,8 +235,7 @@ const es: Content = {
   },
   demo: {
     money,
-    question: '¿Cuál es la sucursal que más vende?',
-    sourceLabel: 'TPV',
+    question: '¿Qué local vende más hoy?',
     unitSingular: 'Ticket',
     unitPlural: 'Tickets',
     metricsLabels: { sales: 'Ventas de hoy', units: 'Tickets procesados', average: 'Ticket medio' },
@@ -236,14 +243,14 @@ const es: Content = {
     activityTitle: 'Actividad reciente',
     activitySubtitle: 'Últimos tickets',
     itemsLabel: 'artículos',
-    receivingMessage: 'Recibiendo ticket de TPV Gran Vía…',
+    receivingMessage: 'Recibiendo ticket de la caja de Gran Vía…',
     capturedMessage: 'Ticket capturado automáticamente',
-    newTicket: { id: '0328', branch: 'Gran Vía', terminal: 'TPV 2', items: 3, amount: 38, time: 'ahora' },
+    newTicket: { id: '0328', branch: 'Gran Vía', terminal: 'Caja 2', items: 3, amount: 38, time: 'ahora' },
     recentTickets: [
-      { id: '0327', branch: 'Malasaña', terminal: 'TPV 1', items: 2, amount: 18.9, time: 'hace 1 min' },
-      { id: '0326', branch: 'Chamberí', terminal: 'TPV 1', items: 5, amount: 42.1, time: 'hace 2 min' },
-      { id: '0325', branch: 'Gran Vía', terminal: 'TPV 3', items: 2, amount: 27.4, time: 'hace 4 min' },
-      { id: '0324', branch: 'Malasaña', terminal: 'TPV 2', items: 3, amount: 31.2, time: 'hace 5 min' },
+      { id: '0327', branch: 'Malasaña', terminal: 'Caja 1', items: 2, amount: 18.9, time: 'hace 1 min' },
+      { id: '0326', branch: 'Chamberí', terminal: 'Caja 1', items: 5, amount: 42.1, time: 'hace 2 min' },
+      { id: '0325', branch: 'Gran Vía', terminal: 'Caja 3', items: 2, amount: 27.4, time: 'hace 4 min' },
+      { id: '0324', branch: 'Malasaña', terminal: 'Caja 2', items: 3, amount: 31.2, time: 'hace 5 min' },
     ],
     branches: [
       { name: 'Gran Vía', before: 3202, after: 3240, yesterday: 2746, status: 'online' },
@@ -256,7 +263,7 @@ const es: Content = {
     todayUntilNow: [310, 980, 1890, 3020, 4560, 5710, 7170],
     yesterdayCumulative: [290, 900, 1750, 2820, 4210, 5280, 6630, 7816],
     chartMax: 9000,
-    branchesTitle: 'Sucursales',
+    branchesTitle: 'Locales',
   },
 }
 

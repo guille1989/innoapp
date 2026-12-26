@@ -205,15 +205,15 @@ function Typewriter({ text, speed, instant, rich }: { text: string; speed: numbe
 function WindowChrome() {
   return (
     <div className="shrink-0 h-10 flex items-center gap-3 px-3 md:px-4 border-b border-white/[0.06] bg-white/[0.02]">
-      <div className="flex gap-1.5 shrink-0" aria-hidden="true">
+      <div className="hidden sm:flex gap-1.5 shrink-0" aria-hidden="true">
         <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]"/>
         <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]"/>
         <span className="w-2.5 h-2.5 rounded-full bg-white/[0.12]"/>
       </div>
       <div className="flex-1 min-w-0 flex justify-center">
         <div className="flex items-center justify-center gap-1.5 w-full max-w-[240px] h-6 rounded-md bg-white/[0.04] px-2.5 text-muted">
-          <Icon className="w-3 h-3 shrink-0">{lockIcon}</Icon>
-          <span className="font-mono-data text-[10px] truncate">app.theinnoapp.com/panel</span>
+          <Icon className="w-3 h-3 shrink-0 max-[359px]:hidden">{lockIcon}</Icon>
+          <span className="font-mono-data text-[10px] max-[359px]:text-[9px] truncate">app.theinnoapp.com<span className="hidden sm:inline">/panel</span></span>
         </div>
       </div>
       <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-brand-primary/25 bg-brand-primary/[0.07] px-2 py-0.5 font-mono-data text-[9px] md:text-[10px] text-brand-light">
@@ -265,7 +265,7 @@ function MetricsPanel({ sales, tickets, focused, flash, className }: {
     <Panel focused={focused} className={`grid grid-cols-3 divide-x divide-white/[0.06] ${className}`}>
       {metrics.map(metric => (
         <div key={metric.label} className="min-w-0 px-2.5 max-[359px]:px-1.5 py-2.5 md:px-4 md:py-3">
-          <div className="font-mono-data text-[9px] md:text-[10px] text-muted uppercase tracking-wider truncate">
+          <div className="font-mono-data text-[9px] md:text-[10px] text-muted uppercase tracking-wider max-[359px]:tracking-normal truncate">
             <span className="lg:hidden">{metric.short}</span>
             <span className="hidden lg:inline">{metric.label}</span>
           </div>
@@ -309,7 +309,7 @@ function SalesChart({ total, drawable, chip, focused, className }: {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <PanelTitle>Evolución de ventas</PanelTitle>
-          <div className="font-mono-data text-[10px] text-muted mt-0.5 truncate">Acumulado del día · {formatPercent(deltas.sales)} vs ayer</div>
+          <div className="font-mono-data text-[10px] text-muted mt-0.5">Acumulado del día · {formatPercent(deltas.sales)} vs ayer</div>
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono-data text-[10px] text-muted">
           <span className="inline-flex items-center gap-1.5"><span className="w-3 h-0.5 rounded bg-brand-primary"/>Hoy</span>
@@ -458,7 +458,7 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
               </span>
             )}
             <div className="flex items-center justify-between gap-1.5">
-              <span className="text-[11px] md:text-[12px] font-medium text-white truncate">{branch.name}</span>
+              <span className="text-[11px] max-[359px]:text-[10px] md:text-[12px] font-medium text-white truncate">{branch.name}</span>
               <span className={`inline-flex items-center gap-1 shrink-0 font-mono-data text-[9px] md:text-[10px] ${status.text}`}>
                 <span className={`relative flex w-1.5 h-1.5`}>
                   {isGranVia && sending && <span className={`absolute inset-0 rounded-full ${status.dot} animate-ping`}/>}
@@ -489,11 +489,10 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
 type CapturePhase = 'idle' | 'pos' | 'cloud' | 'done'
 
 function Pipeline({ phase }: { phase: CapturePhase }) {
-  const { sourceLabel } = useDemo()
   const order: CapturePhase[] = ['idle', 'pos', 'cloud', 'done']
   const current = order.indexOf(phase)
   const nodes = [
-    { label: sourceLabel, icon: receiptIcon },
+    { label: 'Caja', icon: receiptIcon },
     { label: 'Nube', icon: cloudIcon },
     { label: 'Panel', icon: chartIcon },
   ]
@@ -548,11 +547,16 @@ function TicketRow({ ticket, state }: { ticket: Ticket; state: 'processing' | 'c
         {processing ? <Spinner/> : <Icon>{receiptIcon}</Icon>}
       </span>
       <div className="relative flex-1 min-w-0">
-        <div className="text-[12px] text-white font-medium truncate">
-          {unitSingular} #{ticket.id} <span className="text-muted font-normal">· {ticket.branch}</span>
+        <div className="text-[12px] text-white font-medium leading-snug">
+          {unitSingular} <span className="whitespace-nowrap">#{ticket.id}</span> <span className="text-muted font-normal">· {ticket.branch}</span>
         </div>
-        <div className={`font-mono-data text-[10px] truncate ${processing ? 'text-brand-primary' : 'text-muted'}`}>
-          {processing ? 'Procesando en la nube…' : `${ticket.terminal} · ${ticket.items} ${itemsLabel} · ${ticket.time}`}
+        <div className={`font-mono-data text-[10px] leading-snug ${processing ? 'text-brand-primary' : 'text-muted'}`}>
+          {processing ? 'Procesando en la nube…' : (
+            <>
+              <span className="max-[399px]:hidden">{ticket.terminal} · </span>
+              {ticket.items} {itemsLabel} · <span className="whitespace-nowrap">{ticket.time}</span>
+            </>
+          )}
         </div>
       </div>
       <div className="relative shrink-0 text-right">
@@ -733,7 +737,7 @@ function DemoControls({ message, stepIndex, elapsed, paused, onSelect, onToggleP
         <span className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center ${message.done ? 'bg-brand-primary/15 text-brand-primary' : 'text-brand-primary'}`}>
           {message.done ? <Icon className="w-3 h-3">{checkIcon}</Icon> : <Spinner/>}
         </span>
-        <span key={message.text} className="demo-fade-in text-[12px] md:text-[13px] font-medium text-white/90 truncate">
+        <span key={message.text} className="demo-fade-in text-[12px] md:text-[13px] font-medium text-white/90 leading-snug">
           {message.text}
         </span>
         <PlayPauseButton paused={paused} onToggle={onTogglePause} className="flex ml-auto md:hidden"/>
