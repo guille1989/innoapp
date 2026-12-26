@@ -44,6 +44,11 @@ const groupThousands = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/
 const formatPercent = (value: number, decimals = 1) =>
   `${value > 0 ? '+' : ''}${value.toFixed(decimals).replace('.', ',')}${NBSP}%`
 
+// Variación frente a ayer, siempre calculada a partir de las cifras que se muestran
+const change = (today: number, yesterday: number) => (today / yesterday - 1) * 100
+
+const yesterdaySales = (demo: DemoContent) => demo.branches.reduce((sum, branch) => sum + branch.yesterday, 0)
+
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ── Reloj de la demo ───────────────────────────────────────────────────────
@@ -254,11 +259,14 @@ function MetricsPanel({ sales, tickets, focused, flash, className }: {
   className: string
 }) {
   const demo = useDemo()
-  const { metricsLabels: labels, metricsShort: short, deltas, money } = demo
+  const { metricsLabels: labels, metricsShort: short, yesterdayUnits, money } = demo
+  const units = Math.round(tickets)
+  const average = sales / tickets
+  const previousSales = yesterdaySales(demo)
   const metrics = [
-    { label: labels.sales, short: short.sales, value: money(sales), delta: formatPercent(deltas.sales) },
-    { label: labels.units, short: short.units, value: groupThousands(String(Math.round(tickets))), delta: formatPercent(deltas.units) },
-    { label: labels.average, short: short.average, value: money(sales / tickets, 2), delta: formatPercent(deltas.average) },
+    { label: labels.sales, short: short.sales, value: money(sales), delta: formatPercent(change(sales, previousSales)) },
+    { label: labels.units, short: short.units, value: groupThousands(String(units)), delta: formatPercent(change(units, yesterdayUnits)) },
+    { label: labels.average, short: short.average, value: money(average, 2), delta: formatPercent(change(average, previousSales / yesterdayUnits)) },
   ]
 
   return (
@@ -288,7 +296,8 @@ function SalesChart({ total, drawable, chip, focused, className }: {
   focused: boolean
   className: string
 }) {
-  const { hours, todayUntilNow, yesterdayCumulative, chartMax, money, newTicket, deltas } = useDemo()
+  const demo = useDemo()
+  const { hours, todayUntilNow, yesterdayCumulative, chartMax, money, newTicket } = demo
   const gradientId = `demo-area-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const { ref, width, height } = useElementSize<HTMLDivElement>()
   const drawn = useGrow(drawable && width > 0)
@@ -309,7 +318,7 @@ function SalesChart({ total, drawable, chip, focused, className }: {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <PanelTitle>Evolución de ventas</PanelTitle>
-          <div className="font-mono-data text-[10px] text-muted mt-0.5">Acumulado del día · {formatPercent(deltas.sales)} vs ayer</div>
+          <div className="font-mono-data text-[10px] text-muted mt-0.5">Acumulado del día · {formatPercent(change(total, yesterdaySales(demo)))} vs ayer</div>
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono-data text-[10px] text-muted">
           <span className="inline-flex items-center gap-1.5"><span className="w-3 h-0.5 rounded bg-brand-primary"/>Hoy</span>
@@ -438,7 +447,7 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
         const isLeader = branch.name === branches[0].name
         const status = statusStyles[isLeader && sending ? 'sending' : branch.status]
         const isTop = highlight && isLeader
-        const delta = (branch.value / branch.yesterday - 1) * 100
+        const delta = change(branch.value, branch.yesterday)
         return (
           <div
             key={branch.name}
@@ -627,7 +636,7 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
   const { question, branches, money } = useDemo()
   const leader = branches[0]
   const answerAmount = money(leader.after)
-  const answerPct = Math.round((leader.after / leader.yesterday - 1) * 100)
+  const answerPct = Math.round(change(leader.after, leader.yesterday))
   const answer = `${leader.name} lidera las ventas de hoy con ${answerAmount}, un ${answerPct}${NBSP}% más que ayer.`
   const idle = !active || t < timeline.questionStart
   const typing = active && t >= timeline.questionStart && t < timeline.questionSent

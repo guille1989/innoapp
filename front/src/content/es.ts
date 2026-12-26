@@ -40,13 +40,13 @@ const es: Content = {
     sub: 'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio, sin teclear nada, listos para decidir.',
     cta: 'Agenda una demo',
     demo: 'Prueba la demo interactiva',
-    note: 'Conectamos tu caja y tus facturas. Tú lo ves todo en el móvil.',
+    note: 'Conectamos los datos de tu negocio. Tú los ves en el móvil.',
     demoNote: 'Datos ficticios con fines de demostración · Usa los controles para recorrer cada paso.',
   },
   problem: {
     eyebrow: 'El problema',
     title: 'Tienes los datos. Falta juntarlos.',
-    body: 'Hoy, para saber cómo va tu negocio, hay que revisar la caja, buscar facturas y abrir archivos. InnoApp los lee y los junta por ti.',
+    body: 'Hoy, para saber cómo va tu negocio, hay que buscar los datos en varios sitios. InnoApp los lee y los junta por ti.',
   },
   pillarsIntro: {
     eyebrow: 'Plataforma',
@@ -68,7 +68,7 @@ const es: Content = {
       },
       {
         title: 'Tus datos llegan solos',
-        body: 'Cada venta se lee y se ordena sin que nadie teclee.',
+        body: 'Tu actividad se lee y se ordena sin que nadie teclee.',
       },
       {
         title: 'Consultas desde el móvil',
@@ -78,11 +78,11 @@ const es: Content = {
   },
   sources: {
     eyebrow: 'Fuentes',
-    title: 'Tu caja, tus facturas, tus archivos: en un solo lugar',
+    title: 'Los datos de tu negocio, en un solo lugar',
     items: [
-      { title: 'Tu caja', body: 'Lo que imprime tu caja en cada ticket.' },
-      { title: 'Tus facturas', body: 'Las facturas que imprimes desde la caja.' },
-      { title: 'Tus archivos', body: '¿Tu sistema exporta archivos? Revisamos contigo si podemos leerlos.' },
+      { title: 'Los de cada día', body: 'Lo que tu negocio registra mientras trabaja.' },
+      { title: 'Los de cada local', body: 'Cada local por separado y todos juntos.' },
+      { title: 'Los que tienes en otros sitios', body: 'Cuéntanos dónde están y revisamos contigo si podemos leerlos.' },
     ],
     other: '¿Tienes otra fuente? Cuéntanos y lo evaluamos',
   },
@@ -138,6 +138,7 @@ const es: Content = {
       oneSite: 'un solo local',
       manySites: 'varios locales',
       average: 'ticket medio',
+      reading: 'Lectura automática de los datos de tu local',
       peakHours: 'Horas punta',
     }),
   },
@@ -257,7 +258,7 @@ const es: Content = {
       { name: 'Chamberí', before: 2272, after: 2272, yesterday: 2367, status: 'slow' },
     ],
     totals: { before: { sales: 8420, units: 327 }, after: { sales: 8458, units: 328 } },
-    deltas: { sales: 8.2, units: 5.1, average: 2.9 },
+    yesterdayUnits: 312,
     hours: ['9h', '10h', '11h', '12h', '13h', '14h', '15h', '16h'],
     todayUntilNow: [310, 980, 1890, 3020, 4560, 5710, 7170],
     yesterdayCumulative: [290, 900, 1750, 2820, 4210, 5280, 6630, 7816],

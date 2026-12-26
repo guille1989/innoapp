@@ -20,16 +20,17 @@ export interface PlanVocab {
   oneSite: string
   manySites: string
   average: string
+  reading: string
   creditNotes?: string // solo donde aplica
   peakHours: string
 }
 
-export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manySites, average, creditNotes, peakHours }: PlanVocab): Plan[] => [
+export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manySites, average, reading, creditNotes, peakHours }: PlanVocab): Plan[] => [
   {
     name: one,
     forWho: `Un negocio con ${oneSite} que quiere tener sus datos en orden.`,
     includes: [
-      'Lectura automática de tus tickets y facturas',
+      reading,
       'Todos tus datos en un solo lugar',
       `Panel en el ${phone}`,
       `Ventas, número de ventas y ${average}`,

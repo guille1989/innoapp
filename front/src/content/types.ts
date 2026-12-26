@@ -53,7 +53,7 @@ export interface DemoContent {
   recentTickets: DemoTicket[]
   branches: Branch[]
   totals: { before: { sales: number; units: number }; after: { sales: number; units: number } }
-  deltas: { sales: number; units: number; average: number }
+  yesterdayUnits: number // las ventas de ayer salen de la suma de `yesterday` de las sedes
   hours: string[]
   todayUntilNow: number[]
   yesterdayCumulative: number[]
