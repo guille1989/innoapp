@@ -31,7 +31,6 @@ export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manyS
     forWho: `Un negocio con ${oneSite} que quiere tener sus datos en orden.`,
     includes: [
       reading,
-      'Todos tus datos en un solo lugar',
       `Panel en el ${phone}`,
       `Ventas, número de ventas y ${average}`,
       'Ventas por hora, por día de la semana y por medio de pago',

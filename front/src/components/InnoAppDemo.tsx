@@ -272,12 +272,12 @@ function MetricsPanel({ sales, tickets, focused, flash, className }: {
   return (
     <Panel focused={focused} className={`grid grid-cols-3 divide-x divide-white/[0.06] ${className}`}>
       {metrics.map(metric => (
-        <div key={metric.label} className="min-w-0 px-2.5 max-[359px]:px-1.5 py-2.5 md:px-4 md:py-3">
+        <div key={metric.label} className="min-w-0 px-2.5 max-[359px]:px-1.5 py-2.5 md:px-3 lg:px-4 md:py-3">
           <div className="font-mono-data text-[9px] md:text-[10px] text-muted uppercase tracking-wider max-[359px]:tracking-normal truncate">
             <span className="lg:hidden">{metric.short}</span>
             <span className="hidden lg:inline">{metric.label}</span>
           </div>
-          <div className={`font-display font-700 text-[clamp(10px,3.3vw,15px)] sm:text-[15px] md:text-[22px] leading-tight mt-1 tabular-nums whitespace-nowrap transition-colors duration-700 ${flash ? 'text-brand-primary' : 'text-white'}`}>
+          <div className={`font-display font-700 text-[clamp(10px,3.3vw,15px)] sm:text-[15px] md:text-[17px] lg:text-[22px] leading-tight mt-1 tabular-nums whitespace-nowrap transition-colors duration-700 ${flash ? 'text-brand-primary' : 'text-white'}`}>
             {metric.value}
           </div>
           <div className="font-mono-data text-[9px] md:text-[10px] text-[#30d158] mt-0.5 truncate">
@@ -462,7 +462,7 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
             }`}
           >
             {isTop && (
-              <span className="demo-pop absolute -top-2 right-2 rounded-full bg-brand-primary px-1.5 py-px font-mono-data text-[9px] font-semibold text-brand-dark">
+              <span className="demo-pop absolute -top-2 max-[359px]:-top-3 right-2 rounded-full bg-brand-primary px-1.5 py-px font-mono-data text-[9px] font-semibold text-brand-dark">
                 Top ventas
               </span>
             )}
@@ -569,7 +569,7 @@ function TicketRow({ ticket, state }: { ticket: Ticket; state: 'processing' | 'c
         </div>
       </div>
       <div className="relative shrink-0 text-right">
-        <div className={`text-[12px] font-semibold tabular-nums transition-opacity ${processing ? 'text-white/50' : 'text-white'}`}>
+        <div className={`text-[12px] font-semibold tabular-nums transition-opacity ${processing ? 'text-white/70' : 'text-white'}`}>
           {money(ticket.amount, 2)}
         </div>
         {state === 'captured' && (

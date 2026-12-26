@@ -40,7 +40,7 @@ const es: Content = {
     sub: 'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio, sin teclear nada, listos para decidir.',
     cta: 'Agenda una demo',
     demo: 'Prueba la demo interactiva',
-    note: 'Conectamos los datos de tu negocio. Tú los ves en el móvil.',
+    note: 'Conectamos los datos de tu negocio y ves cómo va cada local desde el móvil.',
     demoNote: 'Datos ficticios con fines de demostración · Usa los controles para recorrer cada paso.',
   },
   problem: {
@@ -54,7 +54,7 @@ const es: Content = {
     sub: 'Nosotros los juntamos y los ordenamos. Tú los consultas y decides.',
   },
   pillars: [
-    { title: 'Leemos', body: 'Recogemos automáticamente los datos que tu negocio ya genera, sin teclear nada ni cambiar tu forma de trabajar.' },
+    { title: 'Leemos', body: 'Recogemos automáticamente los datos que tu negocio ya genera, sin cambiar tu forma de trabajar.' },
     { title: 'Centralizamos', body: 'Las cifras de todos tus locales, con el mismo orden y comparables entre sí.' },
     { title: 'Gestionas y decides', body: 'Un panel en el móvil y, desde el plan Varios locales, un asistente con IA para consultarlos.' },
   ],
@@ -82,9 +82,9 @@ const es: Content = {
     items: [
       { title: 'Los de cada día', body: 'Lo que tu negocio registra mientras trabaja.' },
       { title: 'Los de cada local', body: 'Cada local por separado y todos juntos.' },
-      { title: 'Los que tienes en otros sitios', body: 'Cuéntanos dónde están y revisamos contigo si podemos leerlos.' },
+      { title: 'Los que tienes en otros sitios', body: 'Revisamos contigo si podemos leerlos.' },
     ],
-    other: '¿Tienes otra fuente? Cuéntanos y lo evaluamos',
+    other: 'Cuéntanos dónde tienes tus datos',
   },
   innova: {
     eyebrow: 'Innova',
