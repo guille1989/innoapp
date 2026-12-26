@@ -15,7 +15,7 @@ const co: Content = {
   ogLocale: 'es_CO',
   name: 'Colombia',
   seo: {
-    title: 'InnoApp | Especialistas en integración de datos',
+    title: 'InnoApp Colombia | Especialistas en integración de datos',
     description:
       'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio. Consúltalos desde el celular. Pide una demo por WhatsApp.',
   },
@@ -37,13 +37,13 @@ const co: Content = {
     sub: 'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio, sin teclear nada, listos para decidir.',
     cta: 'Agenda una demo',
     demo: 'Prueba la demo interactiva',
-    note: 'Habla con nosotros por WhatsApp · Sin compromiso',
+    note: 'Conectamos tu caja y tus facturas. Tú lo ves todo en el celular.',
     demoNote: 'Datos ficticios con fines de demostración · Usa los controles para recorrer cada paso.',
   },
   problem: {
     eyebrow: 'El problema',
     title: 'Tienes los datos. Falta juntarlos.',
-    body: 'Tus datos están regados en la caja, en facturas y en archivos. InnoApp los lee, los junta y te dice qué significan.',
+    body: 'Hoy, para saber cómo va tu negocio, hay que revisar la caja, buscar facturas y abrir archivos. InnoApp los lee y los junta por ti.',
   },
   pillarsIntro: {
     eyebrow: 'Plataforma',
@@ -52,8 +52,8 @@ const co: Content = {
   },
   pillars: [
     { title: 'Leemos', body: 'Recogemos automáticamente los datos que tu negocio ya genera, sin teclear nada ni cambiar tu forma de trabajar.' },
-    { title: 'Centralizamos', body: 'Los datos de todas tus sedes, ordenados en un solo lugar.' },
-    { title: 'Gestionas y decides', body: 'Un panel en el celular y un asistente con IA para consultarlos.' },
+    { title: 'Centralizamos', body: 'Las cifras de todas tus sedes, con el mismo orden y comparables entre sí.' },
+    { title: 'Gestionas y decides', body: 'Un panel en el celular y, desde el plan Varias sedes, un asistente con IA para consultarlos.' },
   ],
   how: {
     eyebrow: 'Cómo funciona',
@@ -61,15 +61,15 @@ const co: Content = {
     steps: [
       {
         title: 'Conectamos tus fuentes',
-        body: 'Conectamos lo que ya usas. No cambias de sistema ni tu forma de trabajar.',
+        body: 'Revisamos contigo qué usa tu negocio y dejamos la conexión lista.',
       },
       {
-        title: 'Centralizamos',
-        body: 'Tus datos llegan solos, se ordenan y quedan en un solo lugar.',
+        title: 'Tus datos llegan solos',
+        body: 'Cada venta se lee y se ordena sin que nadie teclee.',
       },
       {
         title: 'Consultas desde el celular',
-        body: 'Mira el panel o pregúntale a Innova qué está pasando en tu negocio.',
+        body: 'Mira el panel y entérate de qué está pasando en tu negocio.',
       },
     ],
   },
@@ -78,8 +78,8 @@ const co: Content = {
     title: 'Tu caja, tus facturas, tus archivos: en un solo lugar',
     items: [
       { title: 'Tu caja', body: 'Lo que imprime tu caja en cada venta.' },
-      { title: 'Tus facturas', body: 'Facturas electrónicas y en PDF.' },
-      { title: 'Tus archivos', body: 'Los archivos que tu sistema de facturación ya genera.' },
+      { title: 'Tus facturas', body: 'Tus facturas electrónicas, con su cliente y sus productos.' },
+      { title: 'Tus archivos', body: 'Los archivos de facturación que tu sistema ya genera, previa revisión.' },
     ],
     other: '¿Tienes otra fuente? Cuéntanos y lo evaluamos',
   },
@@ -94,7 +94,7 @@ const co: Content = {
   },
   useCases: {
     eyebrow: 'Casos de uso',
-    title: 'Así lo usan negocios como el tuyo',
+    title: 'Así funcionaría en un negocio como el tuyo',
     badge: 'Ejemplo',
     footnote: 'Escenarios ilustrativos de cómo funciona InnoApp. No corresponden a clientes concretos.',
     labels: { scattered: 'Datos regados', together: 'Juntos en InnoApp', decision: 'La decisión' },
@@ -108,7 +108,7 @@ const co: Content = {
       {
         title: 'Distribuidora con vendedores',
         scattered: 'Las facturas están en un sistema y los resúmenes se arman a mano en Excel.',
-        together: 'Las facturas electrónicas llegan solas y se ordenan por vendedor y por cliente, con las notas crédito restadas.',
+        together: 'Las facturas electrónicas llegan solas y se ordenan por cliente y, si la factura lo trae, por vendedor, con las notas crédito restadas.',
         decision: 'Sabe a quién visitar y qué clientes dejaron de comprar.',
       },
       {
@@ -136,6 +136,7 @@ const co: Content = {
       manySites: 'varias sedes',
       average: 'ticket promedio',
       creditNotes: 'Notas crédito descontadas',
+      peakHours: 'Horas pico',
     }),
   },
   finalCta: {
@@ -234,7 +235,6 @@ const co: Content = {
     money,
     question: '¿Qué sede vendió más hoy?',
     unitSingular: 'Factura',
-    unitPlural: 'Facturas',
     metricsLabels: { sales: 'Ventas de hoy', units: 'Facturas procesadas', average: 'Ticket promedio' },
     metricsShort: { sales: 'Ventas hoy', units: 'Facturas', average: 'Ticket prom.' },
     activityTitle: 'Actividad reciente',
@@ -260,7 +260,6 @@ const co: Content = {
     todayUntilNow: [430000, 1370000, 2650000, 4230000, 6380000, 7990000, 10050000],
     yesterdayCumulative: [400000, 1260000, 2450000, 3950000, 5890000, 7390000, 9280000, 10990000],
     chartMax: 12600000,
-    branchesTitle: 'Sedes',
   },
 }
 

@@ -116,17 +116,6 @@ body {
   pointer-events: none;
 }
 
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.chart-bar {
-  transition: height 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 /* ── Demo interactiva (InnoAppDemo) ── */
 @keyframes demo-fade-in {
   from { opacity: 0; transform: translateY(4px); }

@@ -6,7 +6,7 @@ export const SITE_URL = 'https://www.theinnoapp.com'
 
 export const trust = {
   title: 'Tus datos son tuyos',
-  body: 'Separados de los de cualquier otro negocio, cifrados y alojados en AWS. Solo tú y quien autorices los ven.',
+  body: 'Separados de los de cualquier otro negocio, cifrados y alojados en AWS.',
 }
 
 // Planes sin precios: se diferencian por el tamaño del negocio
@@ -20,10 +20,11 @@ export interface PlanVocab {
   oneSite: string
   manySites: string
   average: string
-  creditNotes: string
+  creditNotes?: string // solo donde aplica
+  peakHours: string
 }
 
-export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manySites, average, creditNotes }: PlanVocab): Plan[] => [
+export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manySites, average, creditNotes, peakHours }: PlanVocab): Plan[] => [
   {
     name: one,
     forWho: `Un negocio con ${oneSite} que quiere tener sus datos en orden.`,
@@ -34,8 +35,8 @@ export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manyS
       `Ventas, número de ventas y ${average}`,
       'Ventas por hora, por día de la semana y por medio de pago',
       'Productos más vendidos',
-      'Comparativa con ayer y con la semana anterior',
-      'Filtro por período: hoy, semana, mes y trimestre',
+      'Comparativa con ayer',
+      'Filtro por período: hoy, semana y mes',
     ],
     cta: 'Cotiza tu plan',
   },
@@ -45,9 +46,10 @@ export const getPlans = ({ phone, one, many, custom, site, sites, oneSite, manyS
     includes: [
       `Todo lo del plan ${one}`,
       `Comparación y ranking entre ${sites}`,
-      'Ventas por vendedor y por cliente',
-      creditNotes,
-      `Horas punta por ${site}`,
+      'Comparativa con la semana anterior',
+      'Ventas por cliente y, si tu factura lo trae, por vendedor',
+      ...(creditNotes ? [creditNotes] : []),
+      `${peakHours} por ${site}`,
       'Asistente Innova: pregúntale a tus datos',
       'Reportes en PDF y CSV',
     ],

@@ -173,10 +173,10 @@ function Spinner({ className = 'w-3 h-3' }: { className?: string }) {
 function Panel({ focused, className = '', children }: { focused: boolean; className?: string; children: ReactNode }) {
   return (
     <div
-      className={`rounded-xl border transition-[opacity,border-color,box-shadow] duration-500 ${
+      className={`rounded-xl border transition-[border-color,background-color,box-shadow] duration-500 ${
         focused
           ? 'border-brand-primary/30 bg-white/[0.035] shadow-[0_0_0_3px_rgba(140,244,238,0.05),0_18px_40px_-20px_rgba(140,244,238,0.4)]'
-          : 'border-white/[0.07] bg-white/[0.025] md:opacity-[0.62]'
+          : 'border-white/[0.07] bg-white/[0.025] md:border-white/[0.04] md:bg-white/[0.008]'
       } ${className}`}
     >
       {children}
@@ -435,21 +435,21 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
   return (
     <div className={`grid-cols-3 gap-1.5 min-[360px]:gap-2 md:gap-3 ${className}`}>
       {data.map(branch => {
-        const isGranVia = branch.name === branches[0].name
-        const status = statusStyles[isGranVia && sending ? 'sending' : branch.status]
-        const isTop = highlight && isGranVia
+        const isLeader = branch.name === branches[0].name
+        const status = statusStyles[isLeader && sending ? 'sending' : branch.status]
+        const isTop = highlight && isLeader
         const delta = (branch.value / branch.yesterday - 1) * 100
         return (
           <div
             key={branch.name}
-            className={`relative min-w-0 rounded-xl border p-1.5 min-[360px]:p-2.5 md:p-3 transition-[opacity,border-color,background-color,box-shadow] duration-500 ${
+            className={`relative min-w-0 rounded-xl border p-1.5 min-[360px]:p-2.5 md:p-3 transition-[border-color,background-color,box-shadow] duration-500 ${
               isTop
                 ? 'border-brand-primary/50 bg-brand-primary/[0.08] shadow-[0_0_0_3px_rgba(140,244,238,0.06),0_18px_40px_-18px_rgba(140,244,238,0.5)]'
                 : highlight
-                  ? 'border-white/[0.06] bg-white/[0.02] opacity-50'
-                  : isGranVia && sending
+                  ? 'border-white/[0.04] bg-white/[0.008]'
+                  : isLeader && sending
                     ? 'border-brand-primary/30 bg-white/[0.035]'
-                    : `border-white/[0.07] bg-white/[0.025] ${focused ? '' : 'md:opacity-[0.62]'}`
+                    : `border-white/[0.07] bg-white/[0.025] ${focused ? '' : 'md:border-white/[0.04] md:bg-white/[0.008]'}`
             }`}
           >
             {isTop && (
@@ -458,10 +458,10 @@ function Branches({ leaderValue, sending, highlight, focused, className }: {
               </span>
             )}
             <div className="flex items-center justify-between gap-1.5">
-              <span className="text-[11px] max-[359px]:text-[10px] md:text-[12px] font-medium text-white truncate">{branch.name}</span>
+              <span className="min-w-0 break-words leading-tight text-[11px] max-[359px]:text-[10px] md:text-[12px] font-medium text-white">{branch.name}</span>
               <span className={`inline-flex items-center gap-1 shrink-0 font-mono-data text-[9px] md:text-[10px] ${status.text}`}>
                 <span className={`relative flex w-1.5 h-1.5`}>
-                  {isGranVia && sending && <span className={`absolute inset-0 rounded-full ${status.dot} animate-ping`}/>}
+                  {isLeader && sending && <span className={`absolute inset-0 rounded-full ${status.dot} animate-ping`}/>}
                   <span className={`relative w-1.5 h-1.5 rounded-full ${status.dot}`}/>
                 </span>
                 <span className="hidden lg:inline">{status.label}</span>
@@ -534,7 +534,7 @@ function TicketRow({ ticket, state }: { ticket: Ticket; state: 'processing' | 'c
   const processing = state === 'processing'
   return (
     <div
-      className={`relative overflow-hidden flex items-center gap-2.5 rounded-lg border px-2.5 py-2 transition-colors duration-500 ${
+      className={`relative overflow-hidden flex items-center gap-2.5 rounded-lg border px-2.5 py-2 lg:py-1.5 transition-colors duration-500 ${
         processing
           ? 'border-brand-primary/30 bg-brand-primary/[0.07]'
           : state === 'captured'
@@ -553,7 +553,7 @@ function TicketRow({ ticket, state }: { ticket: Ticket; state: 'processing' | 'c
         <div className={`font-mono-data text-[10px] leading-snug ${processing ? 'text-brand-primary' : 'text-muted'}`}>
           {processing ? 'Procesando en la nube…' : (
             <>
-              <span className="max-[399px]:hidden">{ticket.terminal} · </span>
+              <span className="max-[399px]:hidden lg:hidden">{ticket.terminal} · </span>
               {ticket.items} {itemsLabel} · <span className="whitespace-nowrap">{ticket.time}</span>
             </>
           )}
@@ -591,14 +591,14 @@ function ActivityFeed({ phase, ticketShown, highlightNew, focused, className }: 
         <span className="md:hidden lg:inline font-mono-data text-[10px] text-muted truncate">{activitySubtitle}</span>
       </div>
       <Pipeline phase={phase}/>
-      <ul className="mt-2.5 flex-1 min-h-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+      <ul className="mt-2.5 flex-1 min-h-0 flex flex-col flex-wrap content-start overflow-hidden">
         {ticketShown && (
-          <li key={newTicket.id} className="demo-ticket-in pb-1">
+          <li key={newTicket.id} className="demo-ticket-in w-full pb-1">
             <TicketRow ticket={newTicket} state={newState}/>
           </li>
         )}
         {recentTickets.map(ticket => (
-          <li key={ticket.id} className="pb-1">
+          <li key={ticket.id} className="w-full pb-1">
             <TicketRow ticket={ticket} state="normal"/>
           </li>
         ))}
@@ -650,7 +650,7 @@ function Assistant({ active, t, run, instant, onAsk, focused, className }: {
           <span className="text-brand-primary"><Icon className="w-3.5 h-3.5">{sparkIcon}</Icon></span>
           <PanelTitle>Asistente IA</PanelTitle>
         </div>
-        <span className="md:hidden lg:inline font-mono-data text-[10px] text-muted truncate">Pregunta a tus datos</span>
+        <span className="max-[359px]:hidden md:hidden lg:inline font-mono-data text-[10px] text-muted truncate">Pregunta a tus datos</span>
       </div>
 
       <div className="flex-1 min-h-0 flex flex-col justify-end gap-2 overflow-hidden py-2.5">
@@ -854,7 +854,7 @@ export default function InnoAppDemo({ demo }: { demo: DemoContent }) {
       <AppHeader/>
 
       {/* En móvil se muestra solo la región del paso activo; en escritorio, todo el panel */}
-      <div className="flex-none h-[400px] md:h-[460px] lg:flex-1 lg:h-auto min-h-0 flex flex-col gap-2.5 p-3 md:grid md:grid-cols-12 md:gap-3 md:p-4">
+      <div className="flex-none h-[400px] max-[359px]:h-[460px] md:h-[460px] lg:flex-1 lg:h-auto min-h-0 flex flex-col gap-2.5 p-3 md:grid md:grid-cols-12 md:gap-3 md:p-4">
         <div className="contents md:col-span-7 lg:col-span-8 md:flex md:flex-col md:gap-3 md:min-h-0">
           <MetricsPanel
             sales={sales}
@@ -894,7 +894,7 @@ export default function InnoAppDemo({ demo }: { demo: DemoContent }) {
             instant={reducedMotion}
             onAsk={() => selectStep(2)}
             focused={isAssistant}
-            className={`order-4 flex-1 ${isAssistant ? 'flex' : 'hidden'} md:flex`}
+            className={`order-4 flex-1 md:flex-[1.3] lg:flex-1 ${isAssistant ? 'flex' : 'hidden'} md:flex`}
           />
         </div>
       </div>

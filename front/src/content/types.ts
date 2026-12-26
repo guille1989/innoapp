@@ -42,7 +42,6 @@ export interface DemoContent {
   money: (value: number, decimals?: number) => string
   question: string
   unitSingular: string // "Ticket" / "Factura"
-  unitPlural: string // "Tickets" / "Facturas"
   metricsLabels: { sales: string; units: string; average: string }
   metricsShort: { sales: string; units: string; average: string }
   activityTitle: string
@@ -59,7 +58,6 @@ export interface DemoContent {
   todayUntilNow: number[]
   yesterdayCumulative: number[]
   chartMax: number
-  branchesTitle: string
 }
 
 export interface Content {

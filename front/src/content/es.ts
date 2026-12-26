@@ -18,7 +18,7 @@ const es: Content = {
   ogLocale: 'es_ES',
   name: 'España',
   seo: {
-    title: 'InnoApp | Especialistas en integración de datos',
+    title: 'InnoApp España | Especialistas en integración de datos',
     description:
       'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio. Consúltalos desde el móvil. Pide una demo por WhatsApp.',
   },
@@ -40,13 +40,13 @@ const es: Content = {
     sub: 'Leemos, centralizamos y ponemos en un solo lugar los datos de tu negocio, sin teclear nada, listos para decidir.',
     cta: 'Agenda una demo',
     demo: 'Prueba la demo interactiva',
-    note: 'Habla con nosotros por WhatsApp · Sin compromiso',
+    note: 'Conectamos tu caja y tus facturas. Tú lo ves todo en el móvil.',
     demoNote: 'Datos ficticios con fines de demostración · Usa los controles para recorrer cada paso.',
   },
   problem: {
     eyebrow: 'El problema',
     title: 'Tienes los datos. Falta juntarlos.',
-    body: 'Tus datos están repartidos en la caja, en facturas y en archivos. InnoApp los lee, los junta y te dice qué significan.',
+    body: 'Hoy, para saber cómo va tu negocio, hay que revisar la caja, buscar facturas y abrir archivos. InnoApp los lee y los junta por ti.',
   },
   pillarsIntro: {
     eyebrow: 'Plataforma',
@@ -55,8 +55,8 @@ const es: Content = {
   },
   pillars: [
     { title: 'Leemos', body: 'Recogemos automáticamente los datos que tu negocio ya genera, sin teclear nada ni cambiar tu forma de trabajar.' },
-    { title: 'Centralizamos', body: 'Los datos de todos tus locales, ordenados en un solo lugar.' },
-    { title: 'Gestionas y decides', body: 'Un panel en el móvil y un asistente con IA para consultarlos.' },
+    { title: 'Centralizamos', body: 'Las cifras de todos tus locales, con el mismo orden y comparables entre sí.' },
+    { title: 'Gestionas y decides', body: 'Un panel en el móvil y, desde el plan Varios locales, un asistente con IA para consultarlos.' },
   ],
   how: {
     eyebrow: 'Cómo funciona',
@@ -64,15 +64,15 @@ const es: Content = {
     steps: [
       {
         title: 'Conectamos tus fuentes',
-        body: 'Conectamos lo que ya usas. No cambias de sistema ni tu forma de trabajar.',
+        body: 'Revisamos contigo qué usa tu negocio y dejamos la conexión lista.',
       },
       {
-        title: 'Centralizamos',
-        body: 'Tus datos llegan solos, se ordenan y quedan en un solo lugar.',
+        title: 'Tus datos llegan solos',
+        body: 'Cada venta se lee y se ordena sin que nadie teclee.',
       },
       {
         title: 'Consultas desde el móvil',
-        body: 'Mira el panel o pregúntale a Innova qué está pasando en tu negocio.',
+        body: 'Mira el panel y entérate de qué está pasando en tu negocio.',
       },
     ],
   },
@@ -81,8 +81,8 @@ const es: Content = {
     title: 'Tu caja, tus facturas, tus archivos: en un solo lugar',
     items: [
       { title: 'Tu caja', body: 'Lo que imprime tu caja en cada ticket.' },
-      { title: 'Tus facturas', body: 'Tus facturas en PDF.' },
-      { title: 'Tus archivos', body: 'Los PDF que tu sistema ya genera.' },
+      { title: 'Tus facturas', body: 'Las facturas que imprimes desde la caja.' },
+      { title: 'Tus archivos', body: '¿Tu sistema exporta archivos? Revisamos contigo si podemos leerlos.' },
     ],
     other: '¿Tienes otra fuente? Cuéntanos y lo evaluamos',
   },
@@ -97,7 +97,7 @@ const es: Content = {
   },
   useCases: {
     eyebrow: 'Casos de uso',
-    title: 'Así lo usan negocios como el tuyo',
+    title: 'Así funcionaría en un negocio como el tuyo',
     badge: 'Ejemplo',
     footnote: 'Escenarios ilustrativos de cómo funciona InnoApp. No corresponden a clientes concretos.',
     labels: { scattered: 'Datos repartidos', together: 'Juntos en InnoApp', decision: 'La decisión' },
@@ -138,7 +138,7 @@ const es: Content = {
       oneSite: 'un solo local',
       manySites: 'varios locales',
       average: 'ticket medio',
-      creditNotes: 'Abonos y devoluciones descontados',
+      peakHours: 'Horas punta',
     }),
   },
   finalCta: {
@@ -237,7 +237,6 @@ const es: Content = {
     money,
     question: '¿Qué local vende más hoy?',
     unitSingular: 'Ticket',
-    unitPlural: 'Tickets',
     metricsLabels: { sales: 'Ventas de hoy', units: 'Tickets procesados', average: 'Ticket medio' },
     metricsShort: { sales: 'Ventas hoy', units: 'Tickets', average: 'Ticket medio' },
     activityTitle: 'Actividad reciente',
@@ -258,12 +257,11 @@ const es: Content = {
       { name: 'Chamberí', before: 2272, after: 2272, yesterday: 2367, status: 'slow' },
     ],
     totals: { before: { sales: 8420, units: 327 }, after: { sales: 8458, units: 328 } },
-    deltas: { sales: 7.7, units: 5.1, average: 2.5 },
+    deltas: { sales: 8.2, units: 5.1, average: 2.9 },
     hours: ['9h', '10h', '11h', '12h', '13h', '14h', '15h', '16h'],
     todayUntilNow: [310, 980, 1890, 3020, 4560, 5710, 7170],
     yesterdayCumulative: [290, 900, 1750, 2820, 4210, 5280, 6630, 7816],
     chartMax: 9000,
-    branchesTitle: 'Locales',
   },
 }
 
